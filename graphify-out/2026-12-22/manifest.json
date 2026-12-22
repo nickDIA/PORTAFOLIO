@@ -45,8 +45,8 @@
     "semantic_hash": ""
   },
   "src/components/copilot/ChatDock.tsx": {
-    "mtime": 1797900757.1527736,
-    "ast_hash": "7a53da8f58526d4eb7d814faef68a9cf",
+    "mtime": 1797967047.4448113,
+    "ast_hash": "0b7d58931a31563c6cb8d26d87bf644b",
     "semantic_hash": ""
   },
   "src/data/content.test.ts": {
@@ -55,8 +55,8 @@
     "semantic_hash": ""
   },
   "src/data/content.ts": {
-    "mtime": 1797961665.677311,
-    "ast_hash": "5d5fc2c66d97775314dd9abd9ad77b69",
+    "mtime": 1797967068.7559726,
+    "ast_hash": "db7dbb6ba6425c19095fe1b805854e18",
     "semantic_hash": ""
   },
   "src/data/systemPrompt.test.ts": {
@@ -115,8 +115,8 @@
     "semantic_hash": "72e43bd8b07553c8ae9519680dfd685a"
   },
   "src/vite-env.d.ts": {
-    "mtime": 1784579197.6188486,
-    "ast_hash": "a9aefe5c4aad855417e509ab67d72b76",
+    "mtime": 1797967047.4448113,
+    "ast_hash": "ff9ef72c576e5f602f150e9dfe75fed0",
     "semantic_hash": ""
   },
   "tsconfig.app.json": {
@@ -145,8 +145,8 @@
     "semantic_hash": ""
   },
   "worker/index.ts": {
-    "mtime": 1784258208.2330122,
-    "ast_hash": "47c358ed882200b423ab418ddea90564",
+    "mtime": 1797967047.481348,
+    "ast_hash": "3f281e4e6398d65f8c6a22fc022569d9",
     "semantic_hash": ""
   },
   "worker/validate.ts": {
@@ -155,8 +155,8 @@
     "semantic_hash": "3bcfeb0ad84d18b9adfddc101eb4b7eb"
   },
   "README.md": {
-    "mtime": 1797961665.6993952,
-    "ast_hash": "6215f94de7b54d3024abfbb12fe741b6",
+    "mtime": 1797967068.7559726,
+    "ast_hash": "17bee134c526f632d5f377d9c4b5b0df",
     "semantic_hash": ""
   },
   "TESTING.md": {
@@ -215,8 +215,8 @@
     "semantic_hash": ""
   },
   "scripts/prerender.mjs": {
-    "mtime": 1784579101.1309628,
-    "ast_hash": "3b412b4341387c79460e06fb4874f2c8",
+    "mtime": 1797967047.4448113,
+    "ast_hash": "083fc05c2447f7691783bafd5f2dcd26",
     "semantic_hash": ""
   },
   "src/components/role/NucleoDemo.test.tsx": {
@@ -285,8 +285,8 @@
     "semantic_hash": ""
   },
   "src/seo/meta.ts": {
-    "mtime": 1784607940.4549289,
-    "ast_hash": "a5bc8eb887430de4c835020bd9f748c3",
+    "mtime": 1797967047.4448113,
+    "ast_hash": "94d1454b2452e3de83b93ad956e0cfa6",
     "semantic_hash": ""
   },
   ".github/workflows/ci.yml": {
@@ -370,8 +370,8 @@
     "semantic_hash": ""
   },
   "src/sky/Sky.tsx": {
-    "mtime": 1797902902.5502155,
-    "ast_hash": "42439bf642da82fccfd65ceea7d7a810",
+    "mtime": 1797962190.2274,
+    "ast_hash": "01ab1a61dbd1e0cd7438177dd685a51c",
     "semantic_hash": ""
   },
   "src/sky/shader.ts": {
@@ -400,8 +400,8 @@
     "semantic_hash": ""
   },
   "CONTEXT.md": {
-    "mtime": 1797901368.6109085,
-    "ast_hash": "6ba42415d8ec77f2468b9ae565aeb4e1",
+    "mtime": 1797967068.7559726,
+    "ast_hash": "ed71f2408598718c83c76d55c116ed6a",
     "semantic_hash": ""
   },
   "e2e/CONTEXT.md": {
@@ -415,18 +415,18 @@
     "semantic_hash": ""
   },
   "src/data/CONTEXT.md": {
-    "mtime": 1797961665.677311,
-    "ast_hash": "b070e867bebed12e88a8b9d07ca71442",
+    "mtime": 1797967068.7559726,
+    "ast_hash": "54757d8d56aa2e1eb125e7c560b6bea4",
     "semantic_hash": ""
   },
   "src/seo/CONTEXT.md": {
-    "mtime": 1797898172.653307,
-    "ast_hash": "e5689b04db17959ca8ceffd534e2112d",
+    "mtime": 1797967068.7559726,
+    "ast_hash": "b8a15b106088334cefa6312ec61bda44",
     "semantic_hash": ""
   },
   "worker/CONTEXT.md": {
-    "mtime": 1797898172.6805687,
-    "ast_hash": "dd07e1a129d6683397b3f831874da8a0",
+    "mtime": 1797967068.7559726,
+    "ast_hash": "b95151cd8d06cdffb527df9ad87232df",
     "semantic_hash": ""
   },
   "public/screenshots/malavida-agenda.webp": {
@@ -507,6 +507,26 @@
   "public/cv-en.pdf": {
     "mtime": 1797961665.575721,
     "ast_hash": "e44f7c7972f2cb3e350e87374332ca6c",
+    "semantic_hash": ""
+  },
+  "src/data/site.ts": {
+    "mtime": 1797967047.2836652,
+    "ast_hash": "4e188985f98f6089d8de271e7a068185",
+    "semantic_hash": ""
+  },
+  "src/seo/site.test.ts": {
+    "mtime": 1797967047.3523967,
+    "ast_hash": "69f10bed38825115fbfc500117b94761",
+    "semantic_hash": ""
+  },
+  "src/test/workerCors.test.ts": {
+    "mtime": 1797967047.3251603,
+    "ast_hash": "f20a7159f36969edb66546d83f6d12cd",
+    "semantic_hash": ""
+  },
+  "worker/cors.ts": {
+    "mtime": 1797967047.3092248,
+    "ast_hash": "3fb6dbdffd7cd21f2fb91b252cd4b86e",
     "semantic_hash": ""
   }
 }

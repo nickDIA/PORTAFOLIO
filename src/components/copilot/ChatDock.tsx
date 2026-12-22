@@ -51,6 +51,9 @@ export default function ChatDock() {
   const inputRef = useRef<HTMLInputElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const logRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLElement>(null);
+  /* Sigue la respuesta solo si el visitante está al final; si subió a leer, no lo mueve */
+  const followRef = useRef(true);
 
   const userCount = messages.filter((m) => m.role === "user").length;
   const limitReached = userCount >= MAX_USER_MESSAGES;
@@ -58,13 +61,25 @@ export default function ChatDock() {
   useEffect(() => {
     sessionStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
     const log = logRef.current;
-    if (log && typeof log.scrollTo === "function") {
-      log.scrollTo(0, log.scrollHeight);
-    }
+    if (log && followRef.current) log.scrollTop = log.scrollHeight;
   }, [messages]);
 
   useEffect(() => {
-    if (open) inputRef.current?.focus();
+    if (!open) return;
+    inputRef.current?.focus({ preventScroll: true });
+    followRef.current = true;
+    const log = logRef.current;
+    if (log) log.scrollTop = log.scrollHeight;
+
+    /* La conversación contiene su propio scroll (overscroll-contain); el resto
+       del panel no tiene, y sin esto la rueda movería la página de atrás.
+       React registra onWheel como pasivo, por eso va a mano. Ctrl+rueda es zoom. */
+    const panel = panelRef.current;
+    const contener = (e: WheelEvent) => {
+      if (!e.ctrlKey && !log?.contains(e.target as Node)) e.preventDefault();
+    };
+    panel?.addEventListener("wheel", contener, { passive: false });
+    return () => panel?.removeEventListener("wheel", contener);
   }, [open]);
 
   /* Otras partes del sitio pueden abrir el dock sin conocerlo */
@@ -97,6 +112,8 @@ export default function ChatDock() {
       ...messages.filter((m) => !m.error),
       { role: "user" as const, content: contenido },
     ];
+    followRef.current = true;
+    inputRef.current?.focus({ preventScroll: true });
     setMessages((h) => [
       ...h,
       { role: "user", content: contenido },
@@ -175,6 +192,7 @@ export default function ChatDock() {
     <div className="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-3">
       {open && (
         <section
+          ref={panelRef}
           id="copiloto-panel"
           role="dialog"
           aria-label={dockLabel}
@@ -184,7 +202,7 @@ export default function ChatDock() {
           className="flex h-[min(32rem,70vh)] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl bg-surface shadow-2xl"
         >
           {/* Header */}
-          <header className="flex items-center justify-between border-b border-signal-ai/20 px-4 py-3">
+          <header className="flex touch-pinch-zoom items-center justify-between border-b border-signal-ai/20 px-4 py-3">
             <div>
               <h2 className="text-lg font-bold">
                 {dockLabel}
@@ -209,42 +227,51 @@ export default function ChatDock() {
             role="log"
             aria-live="polite"
             aria-label={t(ui.chatDock.conversationAriaLabel)}
-            className="flex-1 space-y-3 overflow-y-auto px-4 py-4"
+            onScroll={(e) => {
+              const el = e.currentTarget;
+              followRef.current =
+                el.scrollHeight - el.clientHeight - el.scrollTop < 24;
+            }}
+            className="min-h-0 flex-1 overflow-y-auto overscroll-contain"
           >
-            {messages.length === 0 ? (
-              <div className="space-y-3">
-                <p className="text-sm text-text-muted">{t(ui.chatDock.intro)}</p>
-                <ul className="space-y-2">
-                  {ui.chatDock.suggestions.map((s) => (
-                    <li key={t(s)}>
-                      <button
-                        type="button"
-                        onClick={() => enviar(t(s))}
-                        className="w-full rounded-xl border border-signal-ai/40 px-4 py-2.5 text-left text-sm font-semibold text-signal-ai transition-colors hover:bg-signal-ai/10"
-                      >
-                        {t(s)}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : (
-              messages.map((m, i) => (
-                <p
-                  key={i}
-                  className={`max-w-[85%] whitespace-pre-wrap rounded-lg px-3 py-2 text-sm leading-relaxed ${
-                    m.role === "user"
-                      ? "ml-auto bg-signal-ai/15 text-text"
-                      : m.error
-                        ? "border border-danger/40 text-danger"
-                        : "bg-ink text-text"
-                  }`}
-                >
-                  {m.content ||
-                    (streaming && i === messages.length - 1 ? "…" : "")}
-                </p>
-              ))
-            )}
+            {/* El píxel extra lo mantiene desplazable: sin nada que desplazar,
+                overscroll-contain no actúa y el gesto pasa a la página */}
+            <div className="min-h-[calc(100%+1px)] space-y-3 px-4 py-4">
+              {messages.length === 0 ? (
+                <div className="space-y-3">
+                  <p className="text-sm text-text-muted">{t(ui.chatDock.intro)}</p>
+                  <ul className="space-y-2">
+                    {ui.chatDock.suggestions.map((s) => (
+                      <li key={t(s)}>
+                        <button
+                          type="button"
+                          onClick={() => enviar(t(s))}
+                          className="w-full rounded-xl border border-signal-ai/40 px-4 py-2.5 text-left text-sm font-semibold text-signal-ai transition-colors hover:bg-signal-ai/10"
+                        >
+                          {t(s)}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : (
+                messages.map((m, i) => (
+                  <p
+                    key={i}
+                    className={`max-w-[85%] whitespace-pre-wrap rounded-lg px-3 py-2 text-sm leading-relaxed ${
+                      m.role === "user"
+                        ? "ml-auto bg-signal-ai/15 text-text"
+                        : m.error
+                          ? "border border-danger/40 text-danger"
+                          : "bg-ink text-text"
+                    }`}
+                  >
+                    {m.content ||
+                      (streaming && i === messages.length - 1 ? "…" : "")}
+                  </p>
+                ))
+              )}
+            </div>
           </div>
 
           {/* Entrada */}
@@ -253,7 +280,7 @@ export default function ChatDock() {
               e.preventDefault();
               void enviar(input);
             }}
-            className="border-t border-signal-ai/20 p-3"
+            className="touch-pinch-zoom border-t border-signal-ai/20 p-3"
           >
             {limitReached ? (
               <p className="px-1 py-2 text-sm text-text-muted">
@@ -269,7 +296,8 @@ export default function ChatDock() {
                   type="text"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  disabled={streaming}
+                  /* readOnly y no disabled: así conserva el foco y las teclas no mueven la página */
+                  readOnly={streaming}
                   maxLength={1000}
                   aria-label={t(ui.chatDock.inputLabel)}
                   placeholder={
@@ -277,7 +305,7 @@ export default function ChatDock() {
                       ? t(ui.chatDock.respondingPlaceholder)
                       : t(ui.chatDock.inputLabel)
                   }
-                  className="min-w-0 min-h-11 flex-1 rounded-xl border border-text/25 bg-ink px-3 py-2 text-base placeholder:text-text-muted disabled:opacity-50"
+                  className="min-w-0 min-h-11 flex-1 rounded-xl border border-text/25 bg-ink px-3 py-2 text-base placeholder:text-text-muted read-only:opacity-50"
                 />
                 <button
                   type="submit"
