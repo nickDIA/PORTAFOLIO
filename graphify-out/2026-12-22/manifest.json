@@ -45,8 +45,8 @@
     "semantic_hash": ""
   },
   "src/components/copilot/ChatDock.tsx": {
-    "mtime": 1797967047.4448113,
-    "ast_hash": "0b7d58931a31563c6cb8d26d87bf644b",
+    "mtime": 1797976875.7204924,
+    "ast_hash": "0ed7c0563b2e3a18b48a2dfec9e10cef",
     "semantic_hash": ""
   },
   "src/data/content.test.ts": {
@@ -160,8 +160,8 @@
     "semantic_hash": ""
   },
   "TESTING.md": {
-    "mtime": 1797961684.5540233,
-    "ast_hash": "ff9f5ae15cf8a1875447fe088fc3fd25",
+    "mtime": 1797976883.773922,
+    "ast_hash": "5ddd94dfd10cf0844b1a5cb3753e5d50",
     "semantic_hash": ""
   },
   "index.html": {
@@ -527,6 +527,11 @@
   "worker/cors.ts": {
     "mtime": 1797967047.3092248,
     "ast_hash": "3fb6dbdffd7cd21f2fb91b252cd4b86e",
+    "semantic_hash": ""
+  },
+  "e2e/copilot-scroll.spec.ts": {
+    "mtime": 1797976840.1391757,
+    "ast_hash": "bc7fcd821d3a98f955661a4e04e21110",
     "semantic_hash": ""
   }
 }

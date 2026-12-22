@@ -90,6 +90,94 @@
       "norm_label": "widths"
     },
     {
+      "label": "copilot-scroll.spec.ts",
+      "file_type": "code",
+      "source_file": "e2e/copilot-scroll.spec.ts",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "e2e_copilot_scroll_spec",
+      "community": 28,
+      "community_name": "copilot-scroll.spec.ts",
+      "norm_label": "copilot-scroll.spec.ts"
+    },
+    {
+      "label": "largo",
+      "file_type": "code",
+      "source_file": "e2e/copilot-scroll.spec.ts",
+      "source_location": "L7",
+      "_origin": "ast",
+      "id": "e2e_copilot_scroll_spec_largo",
+      "community": 28,
+      "community_name": "copilot-scroll.spec.ts",
+      "norm_label": "largo"
+    },
+    {
+      "label": "abrirChat()",
+      "file_type": "code",
+      "source_file": "e2e/copilot-scroll.spec.ts",
+      "source_location": "L12",
+      "_origin": "ast",
+      "id": "e2e_copilot_scroll_spec_abrirchat",
+      "community": 28,
+      "community_name": "copilot-scroll.spec.ts",
+      "norm_label": "abrirchat()"
+    },
+    {
+      "label": "paginaY()",
+      "file_type": "code",
+      "source_file": "e2e/copilot-scroll.spec.ts",
+      "source_location": "L23",
+      "_origin": "ast",
+      "id": "e2e_copilot_scroll_spec_paginay",
+      "community": 28,
+      "community_name": "copilot-scroll.spec.ts",
+      "norm_label": "paginay()"
+    },
+    {
+      "label": "log()",
+      "file_type": "code",
+      "source_file": "e2e/copilot-scroll.spec.ts",
+      "source_location": "L24",
+      "_origin": "ast",
+      "id": "e2e_copilot_scroll_spec_log",
+      "community": 28,
+      "community_name": "copilot-scroll.spec.ts",
+      "norm_label": "log()"
+    },
+    {
+      "label": "hastaElFondo()",
+      "file_type": "code",
+      "source_file": "e2e/copilot-scroll.spec.ts",
+      "source_location": "L25",
+      "_origin": "ast",
+      "id": "e2e_copilot_scroll_spec_hastaelfondo",
+      "community": 28,
+      "community_name": "copilot-scroll.spec.ts",
+      "norm_label": "hastaelfondo()"
+    },
+    {
+      "label": "rueda()",
+      "file_type": "code",
+      "source_file": "e2e/copilot-scroll.spec.ts",
+      "source_location": "L28",
+      "_origin": "ast",
+      "id": "e2e_copilot_scroll_spec_rueda",
+      "community": 28,
+      "community_name": "copilot-scroll.spec.ts",
+      "norm_label": "rueda()"
+    },
+    {
+      "label": "start()",
+      "file_type": "code",
+      "source_file": "e2e/copilot-scroll.spec.ts",
+      "source_location": "L75",
+      "_origin": "ast",
+      "id": "e2e_copilot_scroll_spec_start",
+      "community": 28,
+      "community_name": "copilot-scroll.spec.ts",
+      "norm_label": "start()"
+    },
+    {
       "label": "copilot.spec.ts",
       "file_type": "code",
       "source_file": "e2e/copilot.spec.ts",
@@ -976,8 +1064,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_app",
-      "community": 0,
-      "community_name": "Facet Page Components",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "app.tsx"
     },
     {
@@ -987,8 +1075,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "src_app_app",
-      "community": 0,
-      "community_name": "Facet Page Components",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "app()"
     },
     {
@@ -998,8 +1086,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_a11y_test",
-      "community": 0,
-      "community_name": "Facet Page Components",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "a11y.test.tsx"
     },
     {
@@ -1009,8 +1097,8 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "src_a11y_test_auditar",
-      "community": 0,
-      "community_name": "Facet Page Components",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "auditar()"
     },
     {
@@ -1020,8 +1108,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_closing",
-      "community": 0,
-      "community_name": "Facet Page Components",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "closing.tsx"
     },
     {
@@ -1042,8 +1130,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_layout",
-      "community": 8,
-      "community_name": "Signal Hero Animation",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "layout.tsx"
     },
     {
@@ -1053,8 +1141,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "src_components_layout_linkclass",
-      "community": 8,
-      "community_name": "Signal Hero Animation",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "linkclass()"
     },
     {
@@ -1064,8 +1152,8 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "src_components_layout_layout",
-      "community": 8,
-      "community_name": "Signal Hero Animation",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "layout()"
     },
     {
@@ -1075,8 +1163,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_maincta",
-      "community": 0,
-      "community_name": "Facet Page Components",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "maincta.tsx"
     },
     {
@@ -1086,8 +1174,8 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "src_components_maincta_maincta",
-      "community": 0,
-      "community_name": "Facet Page Components",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "maincta()"
     },
     {
@@ -1097,8 +1185,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_copilot_chatdock_test",
-      "community": 8,
-      "community_name": "Signal Hero Animation",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "chatdock.test.tsx"
     },
     {
@@ -1108,8 +1196,8 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "src_components_copilot_chatdock_test_ssestream",
-      "community": 8,
-      "community_name": "Signal Hero Animation",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "ssestream()"
     },
     {
@@ -1119,8 +1207,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_copilot_chatdock",
-      "community": 8,
-      "community_name": "Signal Hero Animation",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "chatdock.tsx"
     },
     {
@@ -1130,8 +1218,8 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "src_components_copilot_chatdock_msg",
-      "community": 8,
-      "community_name": "Signal Hero Animation",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "msg"
     },
     {
@@ -1141,8 +1229,8 @@
       "source_location": "L36",
       "_origin": "ast",
       "id": "src_components_copilot_chatdock_cargarconversacion",
-      "community": 8,
-      "community_name": "Signal Hero Animation",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "cargarconversacion()"
     },
     {
@@ -1152,8 +1240,8 @@
       "source_location": "L45",
       "_origin": "ast",
       "id": "src_components_copilot_chatdock_chatdock",
-      "community": 8,
-      "community_name": "Signal Hero Animation",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "chatdock()"
     },
     {
@@ -1372,8 +1460,8 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "src_components_role_projectlinks_props",
-      "community": 22,
-      "community_name": "content.ts",
+      "community": 0,
+      "community_name": "Facet Page Components",
       "norm_label": "props"
     },
     {
@@ -1548,8 +1636,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_role_viajepeticion",
-      "community": 0,
-      "community_name": "Facet Page Components",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "viajepeticion.tsx"
     },
     {
@@ -1570,8 +1658,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_data_content_test",
-      "community": 22,
-      "community_name": "content.ts",
+      "community": 0,
+      "community_name": "Facet Page Components",
       "norm_label": "content.test.ts"
     },
     {
@@ -1581,8 +1669,8 @@
       "source_location": "L127",
       "_origin": "ast",
       "id": "src_data_content_test_nonempty",
-      "community": 22,
-      "community_name": "content.ts",
+      "community": 0,
+      "community_name": "Facet Page Components",
       "norm_label": "nonempty()"
     },
     {
@@ -1592,8 +1680,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_data_content",
-      "community": 22,
-      "community_name": "content.ts",
+      "community": 0,
+      "community_name": "Facet Page Components",
       "norm_label": "content.ts"
     },
     {
@@ -1614,8 +1702,8 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "src_data_content_role",
-      "community": 22,
-      "community_name": "content.ts",
+      "community": 0,
+      "community_name": "Facet Page Components",
       "norm_label": "role"
     },
     {
@@ -1625,8 +1713,8 @@
       "source_location": "L38",
       "_origin": "ast",
       "id": "src_data_content_projectlink",
-      "community": 22,
-      "community_name": "content.ts",
+      "community": 0,
+      "community_name": "Facet Page Components",
       "norm_label": "projectlink"
     },
     {
@@ -1647,8 +1735,8 @@
       "source_location": "L49",
       "_origin": "ast",
       "id": "src_data_content_project",
-      "community": 22,
-      "community_name": "content.ts",
+      "community": 0,
+      "community_name": "Facet Page Components",
       "norm_label": "project"
     },
     {
@@ -1658,8 +1746,8 @@
       "source_location": "L67",
       "_origin": "ast",
       "id": "src_data_content_experience",
-      "community": 22,
-      "community_name": "content.ts",
+      "community": 0,
+      "community_name": "Facet Page Components",
       "norm_label": "experience"
     },
     {
@@ -1669,8 +1757,8 @@
       "source_location": "L77",
       "_origin": "ast",
       "id": "src_data_content_landingservice",
-      "community": 22,
-      "community_name": "content.ts",
+      "community": 0,
+      "community_name": "Facet Page Components",
       "norm_label": "landingservice"
     },
     {
@@ -1680,8 +1768,8 @@
       "source_location": "L85",
       "_origin": "ast",
       "id": "src_data_content_landingevidence",
-      "community": 22,
-      "community_name": "content.ts",
+      "community": 0,
+      "community_name": "Facet Page Components",
       "norm_label": "landingevidence"
     },
     {
@@ -1691,8 +1779,8 @@
       "source_location": "L91",
       "_origin": "ast",
       "id": "src_data_content_landingcontent",
-      "community": 22,
-      "community_name": "content.ts",
+      "community": 0,
+      "community_name": "Facet Page Components",
       "norm_label": "landingcontent"
     },
     {
@@ -1702,8 +1790,8 @@
       "source_location": "L112",
       "_origin": "ast",
       "id": "src_data_content_aboutstory",
-      "community": 22,
-      "community_name": "content.ts",
+      "community": 0,
+      "community_name": "Facet Page Components",
       "norm_label": "aboutstory"
     },
     {
@@ -1713,8 +1801,8 @@
       "source_location": "L118",
       "_origin": "ast",
       "id": "src_data_content_aboutcontent",
-      "community": 22,
-      "community_name": "content.ts",
+      "community": 0,
+      "community_name": "Facet Page Components",
       "norm_label": "aboutcontent"
     },
     {
@@ -1724,8 +1812,8 @@
       "source_location": "L124",
       "_origin": "ast",
       "id": "src_data_content_profile",
-      "community": 22,
-      "community_name": "content.ts",
+      "community": 0,
+      "community_name": "Facet Page Components",
       "norm_label": "profile"
     },
     {
@@ -1746,8 +1834,8 @@
       "source_location": "L256",
       "_origin": "ast",
       "id": "src_data_content_projects",
-      "community": 22,
-      "community_name": "content.ts",
+      "community": 0,
+      "community_name": "Facet Page Components",
       "norm_label": "projects"
     },
     {
@@ -1757,8 +1845,8 @@
       "source_location": "L773",
       "_origin": "ast",
       "id": "src_data_content_landing",
-      "community": 8,
-      "community_name": "Signal Hero Animation",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "landing"
     },
     {
@@ -1768,8 +1856,8 @@
       "source_location": "L927",
       "_origin": "ast",
       "id": "src_data_content_about",
-      "community": 22,
-      "community_name": "content.ts",
+      "community": 0,
+      "community_name": "Facet Page Components",
       "norm_label": "about"
     },
     {
@@ -1790,8 +1878,8 @@
       "source_location": "L998",
       "_origin": "ast",
       "id": "src_data_content_projectsbyrole",
-      "community": 22,
-      "community_name": "content.ts",
+      "community": 0,
+      "community_name": "Facet Page Components",
       "norm_label": "projectsbyrole()"
     },
     {
@@ -1801,8 +1889,8 @@
       "source_location": "L1005",
       "_origin": "ast",
       "id": "src_data_content_experiencebyrole",
-      "community": 22,
-      "community_name": "content.ts",
+      "community": 0,
+      "community_name": "Facet Page Components",
       "norm_label": "experiencebyrole()"
     },
     {
@@ -1823,8 +1911,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_data_systemprompt_test",
-      "community": 22,
-      "community_name": "content.ts",
+      "community": 10,
+      "community_name": "Copilot Worker API",
       "norm_label": "systemprompt.test.ts"
     },
     {
@@ -1834,8 +1922,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_data_systemprompt",
-      "community": 22,
-      "community_name": "content.ts",
+      "community": 10,
+      "community_name": "Copilot Worker API",
       "norm_label": "systemprompt.ts"
     },
     {
@@ -1845,8 +1933,8 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "src_data_systemprompt_es",
-      "community": 22,
-      "community_name": "content.ts",
+      "community": 10,
+      "community_name": "Copilot Worker API",
       "norm_label": "es()"
     },
     {
@@ -1856,8 +1944,8 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "src_data_systemprompt_limpiar",
-      "community": 22,
-      "community_name": "content.ts",
+      "community": 10,
+      "community_name": "Copilot Worker API",
       "norm_label": "limpiar()"
     },
     {
@@ -1867,8 +1955,8 @@
       "source_location": "L38",
       "_origin": "ast",
       "id": "src_data_systemprompt_linea",
-      "community": 22,
-      "community_name": "content.ts",
+      "community": 10,
+      "community_name": "Copilot Worker API",
       "norm_label": "linea()"
     },
     {
@@ -1878,8 +1966,8 @@
       "source_location": "L41",
       "_origin": "ast",
       "id": "src_data_systemprompt_buildsystemprompt",
-      "community": 22,
-      "community_name": "content.ts",
+      "community": 10,
+      "community_name": "Copilot Worker API",
       "norm_label": "buildsystemprompt()"
     },
     {
@@ -1889,8 +1977,8 @@
       "source_location": "L133",
       "_origin": "ast",
       "id": "src_data_systemprompt_system_prompt",
-      "community": 22,
-      "community_name": "content.ts",
+      "community": 10,
+      "community_name": "Copilot Worker API",
       "norm_label": "system_prompt"
     },
     {
@@ -1900,8 +1988,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_i18n_locale",
-      "community": 0,
-      "community_name": "Facet Page Components",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "locale.ts"
     },
     {
@@ -1911,8 +1999,8 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "src_i18n_locale_locale",
-      "community": 8,
-      "community_name": "Signal Hero Animation",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "locale"
     },
     {
@@ -1933,8 +2021,8 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "src_i18n_locale_localizedtext",
-      "community": 22,
-      "community_name": "content.ts",
+      "community": 0,
+      "community_name": "Facet Page Components",
       "norm_label": "localizedtext"
     },
     {
@@ -1944,8 +2032,8 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "src_i18n_locale_localecontext",
-      "community": 0,
-      "community_name": "Facet Page Components",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "localecontext"
     },
     {
@@ -1955,8 +2043,8 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "src_i18n_locale_localeprovider",
-      "community": 0,
-      "community_name": "Facet Page Components",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "localeprovider()"
     },
     {
@@ -1966,8 +2054,8 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "src_i18n_locale_uselocale",
-      "community": 0,
-      "community_name": "Facet Page Components",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "uselocale()"
     },
     {
@@ -1988,8 +2076,8 @@
       "source_location": "L47",
       "_origin": "ast",
       "id": "src_i18n_locale_localizepath",
-      "community": 8,
-      "community_name": "Signal Hero Animation",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "localizepath()"
     },
     {
@@ -1999,8 +2087,8 @@
       "source_location": "L57",
       "_origin": "ast",
       "id": "src_i18n_locale_striplocaleprefix",
-      "community": 8,
-      "community_name": "Signal Hero Animation",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "striplocaleprefix()"
     },
     {
@@ -2010,8 +2098,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_i18n_ui",
-      "community": 0,
-      "community_name": "Facet Page Components",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "ui.ts"
     },
     {
@@ -2021,8 +2109,8 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "src_i18n_ui_ui",
-      "community": 0,
-      "community_name": "Facet Page Components",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "ui"
     },
     {
@@ -2065,8 +2153,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_lib_contact",
-      "community": 0,
-      "community_name": "Facet Page Components",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "contact.ts"
     },
     {
@@ -2076,8 +2164,8 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "src_lib_contact_maincta",
-      "community": 0,
-      "community_name": "Facet Page Components",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "maincta()"
     },
     {
@@ -2109,8 +2197,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_lib_usedocumenttitle",
-      "community": 0,
-      "community_name": "Facet Page Components",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "usedocumenttitle.ts"
     },
     {
@@ -2120,8 +2208,8 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "src_lib_usedocumenttitle_usedocumenttitle",
-      "community": 0,
-      "community_name": "Facet Page Components",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "usedocumenttitle()"
     },
     {
@@ -2186,8 +2274,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_main",
-      "community": 0,
-      "community_name": "Facet Page Components",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "main.tsx"
     },
     {
@@ -2208,8 +2296,8 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "src_pages_desarrolloweb_desarrolloweb",
-      "community": 22,
-      "community_name": "content.ts",
+      "community": 0,
+      "community_name": "Facet Page Components",
       "norm_label": "desarrolloweb()"
     },
     {
@@ -2219,8 +2307,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_pages_home",
-      "community": 0,
-      "community_name": "Facet Page Components",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "home.tsx"
     },
     {
@@ -2230,8 +2318,8 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "src_pages_home_home",
-      "community": 0,
-      "community_name": "Facet Page Components",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "home()"
     },
     {
@@ -2274,8 +2362,8 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "src_pages_serviciosit_serviciosit",
-      "community": 22,
-      "community_name": "content.ts",
+      "community": 0,
+      "community_name": "Facet Page Components",
       "norm_label": "serviciosit()"
     },
     {
@@ -2285,8 +2373,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_pages_sobremi",
-      "community": 0,
-      "community_name": "Facet Page Components",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "sobremi.tsx"
     },
     {
@@ -2296,8 +2384,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "src_pages_sobremi_sobremi",
-      "community": 0,
-      "community_name": "Facet Page Components",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "sobremi()"
     },
     {
@@ -5078,6 +5166,95 @@
       "_origin": "ast",
       "source": "e2e_a11y_contrast_spec",
       "target": "e2e_a11y_contrast_spec_widths",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "e2e/copilot-scroll.spec.ts",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "e2e_copilot_scroll_spec",
+      "target": "e2e_copilot_scroll_spec_abrirchat",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "e2e/copilot-scroll.spec.ts",
+      "source_location": "L25",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "e2e_copilot_scroll_spec",
+      "target": "e2e_copilot_scroll_spec_hastaelfondo",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "e2e/copilot-scroll.spec.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "e2e_copilot_scroll_spec",
+      "target": "e2e_copilot_scroll_spec_largo",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "e2e/copilot-scroll.spec.ts",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "e2e_copilot_scroll_spec",
+      "target": "e2e_copilot_scroll_spec_log",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "e2e/copilot-scroll.spec.ts",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "e2e_copilot_scroll_spec",
+      "target": "e2e_copilot_scroll_spec_paginay",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "e2e/copilot-scroll.spec.ts",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "e2e_copilot_scroll_spec",
+      "target": "e2e_copilot_scroll_spec_rueda",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "e2e/copilot-scroll.spec.ts",
+      "source_location": "L75",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "e2e_copilot_scroll_spec",
+      "target": "e2e_copilot_scroll_spec_start",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "e2e/copilot-scroll.spec.ts",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "e2e_copilot_scroll_spec_hastaelfondo",
+      "target": "e2e_copilot_scroll_spec_log",
       "confidence_score": 1.0
     },
     {

@@ -164,8 +164,8 @@ export const profile: Profile = {
         en: "B.Eng. in Computer Systems",
       },
       detail: {
-        es: "Instituto Tecnológico de Tijuana, 2021 a 2026. Promedio de 92.72 sobre 100.",
-        en: "Instituto Tecnológico de Tijuana, 2021 to 2026. Grade average of 92.72 out of 100.",
+        es: "Graduado. Instituto Tecnológico de Tijuana, 2021 a 2026. Promedio de 92.72 sobre 100.",
+        en: "Graduated. Instituto Tecnológico de Tijuana, 2021 to 2026. Grade average of 92.72 out of 100.",
       },
     },
     {

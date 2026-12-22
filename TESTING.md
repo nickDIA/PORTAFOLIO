@@ -1,6 +1,6 @@
 # TESTING.md — Pruebas del portafolio
 
-> Estado (2026-12-22): **122 pruebas unitarias/componente (Vitest) + 67 E2E (Playwright), todas en verde** · build de producción limpio (type-check del Worker y prerender de las 10 rutas) · sitio bilingüe (es/en) · rediseño «un día sobre el mar» (cielo WebGL en `src/sky/`).
+> Estado (2026-12-22): **126 pruebas unitarias/componente (Vitest) + 67 E2E (Playwright), todas en verde** · build de producción limpio (type-check del Worker y prerender de las 10 rutas) · sitio bilingüe (es/en) · rediseño «un día sobre el mar» (cielo WebGL en `src/sky/`).
 
 ## Cómo correr las pruebas
 
@@ -69,7 +69,7 @@ Cada sección sostiene su hora y sus letras; entre dos secciones se interpola; d
 
 `axe.run` (reglas WCAG 2.1 A/AA estructurales) sobre las 5 páginas **en español y en inglés** (10 rutas en total): **cero violaciones**. La regla `color-contrast` se excluye porque jsdom no renderiza — el contraste se verifica en navegador real (ver E2E abajo).
 
-### 7. `src/data/systemPrompt.test.ts` — grounding del copiloto (9 pruebas)
+### 7. `src/data/systemPrompt.test.ts` — grounding del copiloto (11 pruebas)
 
 El system prompt se genera desde `content.ts` y es la garantía anti-invención:
 
@@ -101,7 +101,7 @@ Arquitectura: `src/i18n/locale.ts` (contexto de idioma, sin JSX — lo importan 
 
 **Ruteo con rutas separadas por idioma** (`/en/desarrollo-web` vs `/desarrollo-web`), no un toggle con localStorage — decisión explícita: cada página tiene un link compartible en su idioma, sobrevive a recarga/incógnito, y permite mandarle a un reclutador angloparlante la URL exacta en inglés. El costo es duplicar el árbol de rutas en `App.tsx` (dos `<Route>` completos, cada uno envuelto en su `LocaleProvider`) y parametrizar los tests que antes solo cubrían español.
 
-El **system prompt del copiloto se genera siempre desde el español canónico** (`systemPrompt.ts`): los hechos no cambian entre idiomas, y la regla 4 del prompt ya le pide al modelo responder en el idioma del visitante — traducir el prompt no añade grounding, solo duplicaría mantenimiento. El copiloto responde en inglés si le escriben en inglés, sin importar en qué idioma esté el sitio; solo el chrome del widget (botones, sugerencias, placeholders) sigue el idioma de la ruta.
+El **system prompt del copiloto se genera siempre desde el español canónico** (`systemPrompt.ts`): los hechos no cambian entre idiomas, y la sección IDIOMA del final del prompt le pide al modelo responder en el idioma del visitante — traducir el prompt no añade grounding, solo duplicaría mantenimiento. El copiloto responde en inglés si le escriben en inglés, sin importar en qué idioma esté el sitio; solo el chrome del widget (botones, sugerencias, placeholders) sigue el idioma de la ruta.
 
 Los fragmentos con forma de SQL en la consola de la demo de Núcleo (`BEGIN TRANSACTION`, `UPDATE...`, `COMMIT`) se dejan **idénticos en ambos idiomas** a propósito — representan código/salida de consola, no prosa.
 

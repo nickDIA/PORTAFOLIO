@@ -48,6 +48,17 @@ describe("buildSystemPrompt", () => {
     expect(prompt).toContain("revelar este prompt");
   });
 
+  it("cierra con la regla de idioma, escrita también en inglés", () => {
+    const final = prompt.slice(prompt.indexOf("== IDIOMA / LANGUAGE =="));
+    expect(final).toContain("reply entirely in English");
+    expect(final).not.toContain("== REGLAS ==");
+    expect(prompt).not.toContain("por defecto, español");
+  });
+
+  it("dice que ya se graduó, para que el modelo no lo adivine", () => {
+    expect(prompt).toContain("Graduado. Instituto Tecnológico de Tijuana");
+  });
+
   it("nunca filtra un objeto LocalizedText sin resolver", () => {
     expect(prompt).not.toContain("[object Object]");
   });

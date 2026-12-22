@@ -1,6 +1,7 @@
 import { SYSTEM_PROMPT } from "../src/data/systemPrompt";
 import { resolveAllowedOrigin } from "./cors";
-import { LIMITS, validateChatRequest, type ChatMessage } from "./validate";
+import { toGeminiContents, withToday } from "./gemini";
+import { LIMITS, validateChatRequest } from "./validate";
 
 /* ============================================================
    Copiloto IA — Cloudflare Worker como proxy a la API de Gemini.
@@ -47,13 +48,6 @@ const jsonResponse = (
     headers: { "content-type": "application/json", ...corsHeaders(env, request) },
   });
 
-/** Gemini usa "model" en vez de "assistant" para el turno del asistente. */
-const toGeminiContents = (messages: ChatMessage[]) =>
-  messages.map((m) => ({
-    role: m.role === "assistant" ? "model" : "user",
-    parts: [{ text: m.content }],
-  }));
-
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     if (request.method === "OPTIONS") {
@@ -85,7 +79,7 @@ export default {
         "content-type": "application/json",
       },
       body: JSON.stringify({
-        systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+        systemInstruction: { parts: [{ text: withToday(SYSTEM_PROMPT, new Date()) }] },
         contents: toGeminiContents(validation.messages),
         generationConfig: { maxOutputTokens: LIMITS.maxOutputTokens },
       }),

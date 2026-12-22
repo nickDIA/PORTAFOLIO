@@ -1,11 +1,11 @@
 # Graph Report - PORTAFOLIO  (2026-12-22)
 
 ## Corpus Check
-- 81 files · ~143,425 words
+- 82 files · ~144,348 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 439 nodes · 787 edges · 35 communities (29 shown, 6 thin omitted)
+- 447 nodes · 795 edges · 36 communities (30 shown, 6 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 9 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
@@ -39,6 +39,7 @@
 - Root TS Config
 - Favicon Branding Motif
 - Vite Env Types
+- copilot-scroll.spec.ts
 - a11y-contrast.spec.ts
 - prerender.mjs
 - navigation.spec.ts
@@ -75,11 +76,11 @@
 - **Worker Rate-Limit & Validation Enforcement** — readme_session_limits_rationale, testing_session_limit_429, testing_role_injection_reject, worker_validate_module [INFERRED 0.85]
 - **Nautylab AI Integration Case Study** — public_cv_nautylab, testing_project_nautylab, testing_project_integracion_gemini, public_cv_skills_ai [INFERRED 0.75]
 
-## Communities (35 total, 6 thin omitted)
+## Communities (36 total, 6 thin omitted)
 
 ### Community 0 - "Facet Page Components"
-Cohesion: 0.12
-Nodes (32): App(), Closing(), MainCta(), ExperienceList(), ProjectCard(), ProjectLinks(), ProjectView(), Props (+24 more)
+Cohesion: 0.11
+Nodes (40): Closing(), ExperienceList(), ProjectCard(), ProjectLinks(), Props, ProjectView(), Props, Props (+32 more)
 
 ### Community 1 - "Dev Dependencies"
 Cohesion: 0.06
@@ -110,16 +111,16 @@ Cohesion: 0.15
 Nodes (23): distanceField(), drawLetters(), edt(), edt1d(), css(), readMarkers(), Sky(), formatHour() (+15 more)
 
 ### Community 8 - "Signal Hero Animation"
-Cohesion: 0.11
-Nodes (24): cargarConversacion(), ChatDock(), Msg, Layout(), landing, roles, Locale, LOCALES (+16 more)
+Cohesion: 0.18
+Nodes (16): roles, LOCALES, applyHead(), meta(), upsert(), useHeadMeta(), escapeAttr(), HeadData (+8 more)
 
 ### Community 9 - "Núcleo Demo Logic"
 Cohesion: 0.18
 Nodes (10): Activo, ACTIVOS_INICIALES, badge, CICLO, EntradaAuditoria, Estado, hora(), LineaConsola (+2 more)
 
 ### Community 10 - "Copilot Worker API"
-Cohesion: 0.20
-Nodes (12): resolveAllowedOrigin(), corsHeaders(), Env, fetch(), geminiUrl(), jsonResponse(), toGeminiContents(), ChatMessage (+4 more)
+Cohesion: 0.15
+Nodes (17): buildSystemPrompt(), es(), limpiar(), linea(), SYSTEM_PROMPT, resolveAllowedOrigin(), corsHeaders(), Env (+9 more)
 
 ### Community 11 - "CV Work Experience"
 Cohesion: 0.18
@@ -154,8 +155,12 @@ Cohesion: 0.67
 Nodes (3): a11y.test.tsx, Auditoría de accesibilidad axe-core, WCAG 2.1 AA — cumplimiento de contraste
 
 ### Community 22 - "content.ts"
-Cohesion: 0.14
-Nodes (23): Props, about, AboutContent, AboutStory, Experience, experienceByRole(), LandingContent, LandingEvidence (+15 more)
+Cohesion: 0.13
+Nodes (18): App(), cargarConversacion(), ChatDock(), Msg, Layout(), MainCta(), landing, Locale (+10 more)
+
+### Community 28 - "copilot-scroll.spec.ts"
+Cohesion: 0.29
+Nodes (3): hastaElFondo(), largo, log()
 
 ### Community 31 - "a11y-contrast.spec.ts"
 Cohesion: 0.40
@@ -166,23 +171,23 @@ Cohesion: 0.50
 Nodes (4): distDir, main(), outFile(), root
 
 ## Knowledge Gaps
-- **164 isolated node(s):** `require`, `AXE_PATH`, `ROUTES`, `WIDTHS`, `roles` (+159 more)
+- **165 isolated node(s):** `require`, `AXE_PATH`, `ROUTES`, `WIDTHS`, `largo` (+160 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **6 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `useT()` connect `Facet Page Components` to `Signal Hero Animation`, `Núcleo Demo Logic`, `content.ts`?**
-  _High betweenness centrality (0.020) - this node is a cross-community bridge._
+- **Why does `useT()` connect `Facet Page Components` to `Núcleo Demo Logic`, `content.ts`?**
+  _High betweenness centrality (0.019) - this node is a cross-community bridge._
 - **Why does `devDependencies` connect `Dev Dependencies` to `Package Manifest`?**
-  _High betweenness centrality (0.014) - this node is a cross-community bridge._
+  _High betweenness centrality (0.013) - this node is a cross-community bridge._
 - **Why does `TESTING.md — Pruebas del portafolio` connect `Test Suite Overview` to `CV Work Experience`, `Design System & Deploy`, `CV Skills Profile`, `Copilot Design Rationale`, `Worker Rate-Limit Rationale`, `Content & System Prompt`, `Accessibility Audit`?**
   _High betweenness centrality (0.011) - this node is a cross-community bridge._
 - **What connects `require`, `AXE_PATH`, `ROUTES` to the rest of the system?**
-  _164 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _165 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Facet Page Components` be split into smaller, more focused modules?**
-  _Cohesion score 0.11857229280096794 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.10844155844155844 - nodes in this community are weakly interconnected._
 - **Should `Dev Dependencies` be split into smaller, more focused modules?**
   _Cohesion score 0.06060606060606061 - nodes in this community are weakly interconnected._
 - **Should `App TypeScript Config` be split into smaller, more focused modules?**
