@@ -7,27 +7,27 @@ import { ui } from "../../i18n/ui";
 interface Props {
   shot: Screenshot;
   accent: Accent;
+  /** Captura protagonista: se levanta del agua y lleva el pie en grande. */
+  large?: boolean;
 }
 
 /**
- * Marco de captura de pantalla. Si la imagen aún no existe en
- * /public (placeholder [[TODO o error de carga), muestra un marco
- * punteado con la ruta esperada — el sitio nunca enseña imágenes rotas.
+ * Captura de pantalla. Si la imagen aún no existe en /public
+ * (placeholder [[TODO o error de carga), muestra un marco punteado
+ * con la ruta esperada — el sitio nunca enseña imágenes rotas.
  */
-export default function ScreenshotFrame({ shot, accent }: Props) {
+export default function ScreenshotFrame({ shot, accent, large = false }: Props) {
   const t = useT();
   const [failed, setFailed] = useState(false);
   const alt = t(shot.alt);
-  /* Pendiente si la ruta o el alt siguen en [[TODO (la captura aún no es
-     real) o si la imagen no carga — nunca se muestra una imagen rota. */
   const pending = isPending(shot.src) || isPending(alt) || failed;
 
   if (pending) {
     return (
       <figure
-        className={`flex aspect-video flex-col items-center justify-center gap-2 rounded-lg border border-dashed p-6 ${accent.borderSoft} ${accent.bgSoft}`}
+        className={`flex aspect-video flex-col items-center justify-center gap-2 rounded-2xl border border-dashed bg-surface p-6 ${accent.borderSoft}`}
       >
-        <span className="font-mono text-xs text-text-muted">
+        <span className="text-sm text-text-muted">
           {t(ui.project.pendingScreenshot)}
         </span>
         <span className="text-center font-mono text-xs text-text-muted">
@@ -42,12 +42,21 @@ export default function ScreenshotFrame({ shot, accent }: Props) {
       <img
         src={shot.src}
         alt={alt}
+        width={1600}
+        height={large ? 853 : 1000}
         loading="lazy"
+        decoding="async"
         onError={() => setFailed(true)}
-        className={`w-full rounded-lg border ${accent.borderSoft}`}
+        className={`shot ${large ? "stand" : ""}`}
       />
       {shot.caption && (
-        <figcaption className="mt-2 font-mono text-xs text-text-muted">
+        <figcaption
+          className={
+            large
+              ? "title-md mt-6 max-w-[34ch] lg:mt-8"
+              : "mt-4 text-text-muted"
+          }
+        >
           {t(shot.caption)}
         </figcaption>
       )}

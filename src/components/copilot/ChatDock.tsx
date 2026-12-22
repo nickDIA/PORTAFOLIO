@@ -68,6 +68,13 @@ export default function ChatDock() {
     if (open) inputRef.current?.focus();
   }, [open]);
 
+  /* Otras partes del sitio pueden abrir el dock sin conocerlo */
+  useEffect(() => {
+    const abrir = () => setOpen(true);
+    window.addEventListener("copiloto:abrir", abrir);
+    return () => window.removeEventListener("copiloto:abrir", abrir);
+  }, []);
+
   function cerrar() {
     setOpen(false);
     toggleRef.current?.focus();
@@ -175,15 +182,15 @@ export default function ChatDock() {
           onKeyDown={(e) => {
             if (e.key === "Escape") cerrar();
           }}
-          className="flex h-[min(32rem,70vh)] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-lg border border-signal-ai/30 bg-surface shadow-2xl"
+          className="flex h-[min(32rem,70vh)] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl bg-surface shadow-2xl"
         >
           {/* Header */}
           <header className="flex items-center justify-between border-b border-signal-ai/20 px-4 py-3">
             <div>
-              <h2 className="font-display text-sm font-semibold text-signal-ai">
+              <h2 className="text-lg font-bold">
                 {dockLabel}
               </h2>
-              <p className="font-mono text-[11px] text-text-muted">
+              <p className="text-sm text-text-muted">
                 {t(ui.chatDock.subtitle)}
               </p>
             </div>
@@ -191,7 +198,7 @@ export default function ChatDock() {
               type="button"
               onClick={cerrar}
               aria-label={t(ui.chatDock.closeAriaLabel)}
-              className="rounded px-2 py-1 font-mono text-sm text-text-muted transition-colors hover:text-text"
+              className="grid size-11 place-items-center rounded-full text-text-muted transition-colors hover:text-text"
             >
               ✕
             </button>
@@ -214,7 +221,7 @@ export default function ChatDock() {
                       <button
                         type="button"
                         onClick={() => enviar(t(s))}
-                        className="w-full rounded border border-signal-ai/30 px-3 py-2 text-left font-mono text-xs text-signal-ai transition-colors hover:bg-signal-ai/10"
+                        className="w-full rounded-xl border border-signal-ai/40 px-4 py-2.5 text-left text-sm font-semibold text-signal-ai transition-colors hover:bg-signal-ai/10"
                       >
                         {t(s)}
                       </button>
@@ -250,7 +257,7 @@ export default function ChatDock() {
             className="border-t border-signal-ai/20 p-3"
           >
             {limitReached ? (
-              <p className="px-1 py-2 font-mono text-xs text-text-muted">
+              <p className="px-1 py-2 text-sm text-text-muted">
                 {t(ui.chatDock.limitReached).replace(
                   "{n}",
                   String(MAX_USER_MESSAGES),
@@ -271,18 +278,18 @@ export default function ChatDock() {
                       ? t(ui.chatDock.respondingPlaceholder)
                       : t(ui.chatDock.inputLabel)
                   }
-                  className="min-w-0 flex-1 rounded border border-text/15 bg-ink px-3 py-2 text-sm placeholder:text-text-muted disabled:opacity-50"
+                  className="min-w-0 min-h-11 flex-1 rounded-xl border border-text/25 bg-ink px-3 py-2 text-base placeholder:text-text-muted disabled:opacity-50"
                 />
                 <button
                   type="submit"
                   disabled={streaming || input.trim().length === 0}
-                  className="rounded border border-signal-ai/40 px-3 py-2 font-mono text-xs text-signal-ai transition-colors hover:bg-signal-ai/10 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="min-h-11 rounded-xl border border-signal-ai/40 px-4 text-sm font-semibold text-signal-ai transition-colors hover:bg-signal-ai/10 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   {t(ui.chatDock.send)}
                 </button>
               </div>
             )}
-            <p className="mt-2 px-1 text-right font-mono text-[11px] text-text-muted">
+            <p className="mt-2 px-1 text-right text-sm tabular-nums text-text-muted">
               {userCount}/{MAX_USER_MESSAGES}
             </p>
           </form>
@@ -296,7 +303,7 @@ export default function ChatDock() {
         onClick={() => (open ? cerrar() : setOpen(true))}
         aria-expanded={open}
         aria-controls="copiloto-panel"
-        className="flex items-center gap-2 rounded-full border border-signal-ai/40 bg-surface px-4 py-2.5 font-mono text-sm text-signal-ai shadow-lg transition-colors hover:bg-signal-ai/10"
+        className="flex items-center gap-2 min-h-12 rounded-full bg-surface px-5 font-semibold shadow-xl transition-colors hover:bg-ink"
       >
         <span
           aria-hidden="true"

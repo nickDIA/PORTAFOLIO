@@ -4,7 +4,7 @@ Un trabajo: guardar lo que el sitio afirma y generar con ello el prompt del copi
 
 ## Entradas
 - `src/data/content.ts`: perfil, roles, proyectos, experiencia, landing y «Sobre mí».
-- Capturas en `public/screenshots/` y CV en `public/cv.pdf`.
+- Capturas en `public/screenshots/` y CV en `public/cv.pdf` (español) y `public/cv-en.pdf` (inglés): si cambia uno, cambia el otro.
 
 ## Proceso
 1. Edita `content.ts`. Cada texto lleva `es` y `en`; el prompt se genera solo desde el español.

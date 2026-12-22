@@ -7,7 +7,7 @@ Sitio bilingüe (es/en) de Dominick Ibarra Acedo, con un copiloto IA servido por
 | Carpeta | Qué contiene | Contrato |
 |---|---|---|
 | `src/data/` | todo el contenido del sitio y el prompt del copiloto | [CONTEXT](src/data/CONTEXT.md) |
-| `src/pages/`, `src/components/`, `src/i18n/`, `src/lib/` | la interfaz | [CONTEXT](src/CONTEXT.md) |
+| `src/pages/`, `src/components/`, `src/i18n/`, `src/lib/`, `src/sky/` | la interfaz y el cielo WebGL del fondo | [CONTEXT](src/CONTEXT.md) |
 | `src/seo/`, `scripts/` | `<head>` por ruta, prerender e imagen social | [CONTEXT](src/seo/CONTEXT.md) |
 | `worker/` | proxy del copiloto a Gemini | [CONTEXT](worker/CONTEXT.md) |
 | `e2e/` | pruebas en navegador real | [CONTEXT](e2e/CONTEXT.md) |

@@ -56,6 +56,9 @@ export function buildSystemPrompt(): string {
   perfil.push(...linea("Posicionamiento", limpiar(es(profile.tagline))));
   perfil.push(...linea("Sobre él", limpiar(es(profile.intro))));
   perfil.push(...linea("Ubicación", limpiar(es(profile.location))));
+  for (const c of profile.credentials) {
+    perfil.push(...linea(es(c.heading), limpiar(es(c.detail))));
+  }
   perfil.push(`Email de contacto: ${profile.contact.email}`);
   const github = limpiar(profile.contact.github);
   if (github) perfil.push(`GitHub: ${github}`);
@@ -80,6 +83,10 @@ export function buildSystemPrompt(): string {
         .filter((a): a is string => a !== null);
       if (logros.length > 0)
         seccion.push(`Logros: ${logros.map((l) => `(${l})`).join(" ")}`);
+      if (p.metrics?.length)
+        seccion.push(
+          `Cifras: ${p.metrics.map((m) => `${m.value} ${es(m.label)}`).join("; ")}`,
+        );
       const tech = p.tech.map(limpiar).filter((t): t is string => t !== null);
       if (tech.length > 0) seccion.push(`Tecnologías: ${tech.join(", ")}`);
       for (const link of p.links) {

@@ -29,9 +29,9 @@ export default function ProjectLinks({ links }: Props) {
               href={link.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="block rounded border border-text/20 px-3 py-1.5 font-mono text-xs transition-colors hover:border-text hover:bg-text/5"
+              className="btn-line"
             >
-              {label} ↗
+              {label}
             </a>
           </li>
         );

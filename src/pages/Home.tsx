@@ -1,262 +1,132 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
-import {
-  roles,
-  landing,
-  isPending,
-  profile,
-  type RoleId,
-} from "../data/content";
+import { landing, profile, roles } from "../data/content";
 import { roleAccent } from "../lib/accent";
-import SignalTrace from "../components/SignalTrace";
+import { roleSky } from "../lib/daytime";
 import ScreenshotFrame from "../components/role/ScreenshotFrame";
+import Closing from "../components/Closing";
+import MainCta from "../components/MainCta";
 import { useDocumentTitle } from "../lib/useDocumentTitle";
 import { useLocale, useT, localizePath } from "../i18n/locale";
 import { ui } from "../i18n/ui";
 
 /* ============================================================
-   Landing = carta de presentación para CLIENTES (no técnicos).
-   Lenguaje de beneficio y evidencia visual; la profundidad
-   técnica para reclutadores vive en las páginas de rol, a un
-   clic desde cada tarjeta de servicio. Ver `landing` en
-   content.ts para el razonamiento completo.
+   Landing para CLIENTES (no técnicos), contada como un día:
+   amanece con DIA sobre el mar, cada servicio ocurre a su hora
+   con su letra en pie, y al final vuelve a amanecer. Las
+   secciones solo declaran hora, luz y letras (data-*); el cielo
+   las lee desde src/sky.
    ============================================================ */
-
-/* Clases completas por rol (Tailwind no admite concatenación). */
-const cardAccent: Record<string, string> = {
-  "signal-web": "border-signal-web/40 hover:border-signal-web focus-visible:border-signal-web",
-  "signal-it": "border-signal-it/40 hover:border-signal-it focus-visible:border-signal-it",
-  "signal-ai": "border-signal-ai/40 hover:border-signal-ai focus-visible:border-signal-ai",
-};
-
-const titleAccent: Record<string, string> = {
-  "signal-web": "text-signal-web",
-  "signal-it": "text-signal-it",
-  "signal-ai": "text-signal-ai",
-};
-
-const cardDelays = ["0.9s", "1.05s", "1.2s"];
 
 export default function Home() {
   useDocumentTitle();
   const t = useT();
   const locale = useLocale();
 
-  /* La tarjeta bajo hover/foco intensifica su traza en el SVG:
-     el color de señal funciona como navegación, no como adorno. */
-  const [hot, setHot] = useState<RoleId | null>(null);
-
-  /* CTA principal: WhatsApp con mensaje precargado; mientras el
-     número siga en [[TODO, cae a email automáticamente. */
-  const whatsappPending = isPending(profile.contact.whatsapp);
-  const ctaHref = whatsappPending
-    ? `mailto:${profile.contact.email}`
-    : `https://wa.me/${profile.contact.whatsapp}?text=${encodeURIComponent(
-        t(landing.cta.whatsappMessage),
-      )}`;
-  const ctaLabel = whatsappPending
-    ? t(landing.cta.emailLabel)
-    : t(landing.cta.whatsappLabel);
-  const ctaExternal = !whatsappPending;
-
-  const contactLinks = [
-    { label: "GitHub", href: profile.contact.github },
-    { label: "LinkedIn", href: profile.contact.linkedin },
-    { label: "Email", href: `mailto:${profile.contact.email}` },
-    {
-      label: t(ui.home.downloadCv),
-      href: profile.contact.cvUrl,
-      download: true,
-    },
-  ];
-
   return (
-    <div className="space-y-24">
-      {/* ============ Hero para clientes ============ */}
-      <section aria-label={t(ui.home.presentationLabel)} className="pt-6 sm:pt-10">
-        <div className="text-center">
-          <p className="font-mono text-xs uppercase tracking-[0.25em] text-text-muted fade-up">
-            {t(landing.hero.eyebrow)}
-          </p>
-          <h1 className="mt-4 text-4xl sm:text-6xl font-bold tracking-tight fade-up [animation-delay:0.1s]">
-            {t(landing.hero.headline)}
-          </h1>
-          <p className="mt-4 text-lg sm:text-xl text-text-muted max-w-2xl mx-auto fade-up [animation-delay:0.2s]">
-            {t(landing.hero.sub)}
-          </p>
-          <p className="mt-3 font-mono text-sm text-text-muted fade-up [animation-delay:0.3s]">
-            {profile.name} · {t(profile.title)}
-          </p>
-          <div className="mt-7 fade-up [animation-delay:0.4s]">
-            <a
-              href={ctaHref}
-              {...(ctaExternal
-                ? { target: "_blank", rel: "noopener noreferrer" }
-                : {})}
-              className="inline-block rounded-lg bg-signal-web px-6 py-3 font-display font-semibold text-ink transition-transform hover:-translate-y-0.5 motion-reduce:hover:translate-y-0"
-            >
-              {ctaLabel}
-            </a>
+    <>
+      <section
+        aria-label={t(ui.home.presentationLabel)}
+        data-hour="6.4"
+        data-letters="DIA"
+        className="flex min-h-svh flex-col justify-end pt-[55svh]"
+      >
+        <div className="over-water">
+  <div className="wrap grid gap-x-16 gap-y-6 pb-24 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:pb-24">
+            <h1 className="title-hero">{t(landing.hero.headline)}</h1>
+            <div>
+              <p className="lead">{t(landing.hero.sub)}</p>
+              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+                <MainCta />
+                <p className="text-sm text-text-muted">
+                  {profile.name}, {t(profile.title).toLowerCase()}
+                </p>
+              </div>
+            </div>
           </div>
         </div>
+      </section>
 
-        {/* La traza nace bajo la intro y conecta con las tarjetas */}
-        <div className="mt-10 sm:mt-14">
-          <SignalTrace hot={hot} />
-        </div>
-
-        {/* Tarjetas de servicio: lenguaje de cliente arriba, el nombre
-            técnico del rol como puente hacia su página de profundidad. */}
-        <div className="grid gap-6 sm:grid-cols-3 sm:-mt-1">
-          {landing.services.map((s, i) => {
-            const role = roles.find((r) => r.id === s.role)!;
-            return (
-              <Link
-                key={s.role}
-                to={localizePath(role.slug, locale)}
-                onMouseEnter={() => setHot(s.role)}
-                onMouseLeave={() => setHot(null)}
-                onFocus={() => setHot(s.role)}
-                onBlur={() => setHot(null)}
-                className={`fade-up block rounded-lg bg-surface border p-6 transition-all hover:-translate-y-1 motion-reduce:hover:translate-y-0 ${cardAccent[role.signalToken]}`}
-                style={{ animationDelay: cardDelays[i] }}
-              >
-                <p className="font-mono text-xs text-text-muted">
-                  {t(role.name)} /0{i + 1}
-                </p>
-                <h2
-                  className={`mt-2 font-display text-xl font-semibold ${titleAccent[role.signalToken]}`}
-                >
+      {landing.services.map((s) => {
+        const role = roles.find((r) => r.id === s.role)!;
+        const sky = roleSky[s.role];
+        const shots = landing.evidence.filter((e) => e.role === s.role);
+        return (
+          <section key={s.role} aria-labelledby={`servicio-${s.role}`}>
+            <div
+              data-hour={sky.hour}
+              data-letters={sky.letter}
+              className="over-sky relative isolate flex min-h-[125svh] items-start pt-[55svh] landscape:pt-[30svh]"
+            >
+              <div className="wrap">
+                <h2 id={`servicio-${s.role}`} className="title-xl max-w-[11ch]">
                   {t(s.label)}
                 </h2>
-                <p className="mt-2 text-sm text-text-muted">{t(s.benefit)}</p>
-                <p
-                  className={`mt-4 font-mono text-xs ${titleAccent[role.signalToken]}`}
-                  aria-hidden="true"
+                <p className="lead mt-6 max-w-[30rem] font-medium">{t(s.benefit)}</p>
+                <Link
+                  to={localizePath(role.slug, locale)}
+                  className="btn-line mt-7"
                 >
-                  {t(ui.home.explore)}
-                </p>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
+                  {t(ui.home.explore)} {t(role.name)}
+                </Link>
+              </div>
+            </div>
 
-      {/* ============ Evidencia visual ============ */}
-      <section aria-labelledby="evidencia" className="space-y-6">
-        <h2
-          id="evidencia"
-          className="font-mono text-sm uppercase tracking-widest text-text-muted"
-        >
-          {t(landing.evidenceHeading)}
-        </h2>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {landing.evidence.map((e) => (
-            <ScreenshotFrame
-              key={e.shot.src}
-              shot={e.shot}
-              accent={roleAccent[e.role]}
-            />
-          ))}
-        </div>
-      </section>
+            <div
+              data-hour={sky.hour}
+              data-light="0"
+              data-evidence
+              className="wrap space-y-[14svh] pt-[6svh] pb-[18svh]"
+            >
+              {shots.map((e, i) => (
+                <div
+                  key={e.shot.src}
+                  className={`w-full lg:w-[82%] ${i % 2 === 1 ? "lg:ml-auto" : ""}`}
+                >
+                  <ScreenshotFrame shot={e.shot} accent={roleAccent[e.role]} large />
+                </div>
+              ))}
+            </div>
+          </section>
+        );
+      })}
 
-      {/* ============ Cómo trabajo (confianza) ============ */}
-      <section aria-labelledby="como-trabajo" className="space-y-6">
-        <h2
-          id="como-trabajo"
-          className="font-mono text-sm uppercase tracking-widest text-text-muted"
-        >
+      <section
+        aria-labelledby="como-trabajo"
+        data-hour="3"
+        data-light="0"
+        className="wrap py-[16svh]"
+      >
+        <h2 id="como-trabajo" className="title-lg">
           {t(landing.trustHeading)}
         </h2>
-        <ul className="grid gap-4 sm:grid-cols-3">
+        <ul className="mt-12 grid gap-x-12 gap-y-10 lg:grid-cols-3">
           {landing.trust.map((item) => (
-            <li
-              key={t(item)}
-              className="rounded-lg bg-surface p-5 text-sm leading-relaxed"
-            >
+            <li key={t(item)} className="border-t-2 border-text/40 pt-5 text-xl leading-snug font-medium">
               {t(item)}
             </li>
           ))}
         </ul>
-        {/* El copiloto como demo viviente para el visitante no técnico */}
-        <p className="rounded-lg border border-signal-ai/30 bg-signal-ai/10 p-5 text-sm leading-relaxed">
-          {t(landing.copilotNote)}
-        </p>
+        <p className="lead mt-16 text-text-muted">{t(landing.copilotNote)}</p>
       </section>
 
-      {/* ============ Intro personal breve ============ */}
-      <section aria-labelledby="sobre-mi" className="max-w-2xl mx-auto text-center">
-        <h2
-          id="sobre-mi"
-          className="font-mono text-sm uppercase tracking-widest text-text-muted"
-        >
+      <section
+        aria-labelledby="sobre-mi"
+        data-hour="4.8"
+        data-light="0.1"
+        className="wrap grid gap-x-16 gap-y-6 pt-[10svh] pb-[24svh] lg:grid-cols-[1fr_1.6fr]"
+      >
+        <h2 id="sobre-mi" className="title-lg">
           {t(ui.home.aboutHeading)}
         </h2>
-        <p className="mt-4 text-lg leading-relaxed">{t(profile.intro)}</p>
-        <Link
-          to={localizePath("/sobre-mi", locale)}
-          className="mt-4 inline-block font-mono text-sm text-signal-web transition-colors hover:underline"
-        >
-          {t(ui.home.readMore)}
-        </Link>
+        <div>
+          <p className="text-xl leading-relaxed lg:text-2xl">{t(profile.intro)}</p>
+          <Link to={localizePath("/sobre-mi", locale)} className="btn-line mt-7">
+            {t(ui.home.readMore)}
+          </Link>
+        </div>
       </section>
 
-      {/* ============ Contacto ============ */}
-      <section
-        aria-labelledby="contacto"
-        className="rounded-lg bg-surface p-8 sm:p-10 text-center"
-      >
-        <h2
-          id="contacto"
-          className="font-mono text-sm uppercase tracking-widest text-text-muted"
-        >
-          {t(ui.home.contactHeading)}
-        </h2>
-        <p className="mt-4 font-display text-2xl font-semibold">
-          {t(landing.cta.heading)}
-        </p>
-        <div className="mt-5">
-          <a
-            href={ctaHref}
-            {...(ctaExternal
-              ? { target: "_blank", rel: "noopener noreferrer" }
-              : {})}
-            className="inline-block rounded-lg bg-signal-web px-6 py-3 font-display font-semibold text-ink transition-transform hover:-translate-y-0.5 motion-reduce:hover:translate-y-0"
-          >
-            {ctaLabel}
-          </a>
-        </div>
-        <ul className="mt-6 flex flex-wrap justify-center gap-3">
-          {contactLinks.map((link) =>
-            isPending(link.href) ? (
-              <li
-                key={link.label}
-                className="rounded border border-text-muted/30 px-4 py-2 font-mono text-sm text-text-muted"
-                title="Enlace pendiente de configurar en content.ts"
-              >
-                {link.label} · {t(ui.home.pending)}
-              </li>
-            ) : (
-              <li key={link.label}>
-                <a
-                  href={link.href}
-                  {...(link.download ? { download: "" } : {})}
-                  {...(link.href.startsWith("http")
-                    ? { target: "_blank", rel: "noopener noreferrer" }
-                    : {})}
-                  className="block rounded border border-text/20 px-4 py-2 font-mono text-sm transition-colors hover:border-text hover:bg-text/5"
-                >
-                  {link.label}
-                </a>
-              </li>
-            ),
-          )}
-        </ul>
-        <p className="mt-4 font-mono text-xs text-text-muted">
-          {t(profile.contact.cvNote)}
-        </p>
-      </section>
-    </div>
+      <Closing />
+    </>
   );
 }

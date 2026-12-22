@@ -155,16 +155,13 @@ export default function NucleoDemo() {
   }
 
   return (
-    <div className="rounded-lg border border-signal-it/30 bg-surface p-6 sm:p-8">
-      <p className="font-mono text-xs uppercase tracking-widest text-signal-it">
-        {t(ui.nucleoDemo.eyebrow)}
-      </p>
-      <h3 className="mt-2 font-display text-xl sm:text-2xl font-bold tracking-tight">
+    <div className="rounded-2xl bg-surface p-6 sm:p-10">
+      <h3 className="title-md">
         {t(ui.nucleoDemo.title)}
       </h3>
-      <p className="mt-3 max-w-2xl text-sm leading-relaxed text-text-muted">
+      <p className="mt-3 max-w-2xl leading-relaxed text-text-muted">
         {t(ui.nucleoDemo.introBefore)}{" "}
-        <span className="font-mono text-danger">
+        <span className="font-semibold text-danger">
           {t(ui.nucleoDemo.forceErrorTerm)}
         </span>{" "}
         {t(ui.nucleoDemo.introAfter)}
@@ -173,7 +170,7 @@ export default function NucleoDemo() {
       <div className="mt-8 grid gap-8 lg:grid-cols-2">
         {/* ============ Columna izquierda: activos + control de error ============ */}
         <div className="space-y-6">
-          <h4 className="font-mono text-xs uppercase tracking-widest text-text-muted">
+          <h4 className="font-semibold">
             {t(ui.nucleoDemo.assetsHeading)}
           </h4>
           <ul aria-label={t(ui.nucleoDemo.assetsListLabel)} className="space-y-3">
@@ -190,7 +187,7 @@ export default function NucleoDemo() {
                 </div>
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
                   <span
-                    className={`rounded border px-2 py-0.5 font-mono text-xs ${badge[activo.estado]}`}
+                    className={`rounded-full border px-3 py-0.5 text-sm ${badge[activo.estado]}`}
                   >
                     {t(ui.nucleoDemo.estado[activo.estado])}
                   </span>
@@ -198,7 +195,7 @@ export default function NucleoDemo() {
                     type="button"
                     onClick={() => transaccion(activo)}
                     disabled={running}
-                    className="rounded border border-signal-it/40 px-3 py-1.5 font-mono text-xs text-signal-it transition-colors hover:bg-signal-it/10 disabled:cursor-not-allowed disabled:opacity-40"
+                    className="rounded border border-signal-it/40 min-h-11 px-4 text-sm font-semibold text-signal-it transition-colors hover:bg-signal-it/10 disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     → {t(ui.nucleoDemo.estado[siguienteEstado(activo.estado)])}
                   </button>
@@ -212,7 +209,7 @@ export default function NucleoDemo() {
             onClick={() => setForzarError((v) => !v)}
             disabled={running}
             aria-pressed={forzarError}
-            className={`w-full rounded border px-4 py-2.5 font-mono text-xs transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
+            className={`w-full rounded border min-h-11 px-4 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
               forzarError
                 ? "border-danger bg-danger/10 text-danger"
                 : "border-text-muted/30 text-text-muted hover:border-danger/60 hover:text-danger"
@@ -227,7 +224,7 @@ export default function NucleoDemo() {
         {/* ============ Columna derecha: consola + auditoría ============ */}
         <div className="space-y-6">
           <div>
-            <h4 className="font-mono text-xs uppercase tracking-widest text-text-muted">
+            <h4 className="font-semibold">
               {t(ui.nucleoDemo.consoleHeading)}
             </h4>
             <div
@@ -258,7 +255,7 @@ export default function NucleoDemo() {
           </div>
 
           <div>
-            <h4 className="font-mono text-xs uppercase tracking-widest text-text-muted">
+            <h4 className="font-semibold">
               {t(ui.nucleoDemo.auditHeading)}
             </h4>
             <ul

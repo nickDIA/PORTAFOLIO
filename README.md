@@ -31,7 +31,7 @@ GEMINI_API_KEY=AIza...
 
 Todo el contenido vive en [`src/data/content.ts`](src/data/content.ts) — única fuente de verdad que alimenta la UI **y** el system prompt del copiloto ([`src/data/systemPrompt.ts`](src/data/systemPrompt.ts)). Cada campo de prosa es bilingüe (`{ es, en }`); los campos por rellenar están marcados `[[TODO` en ambos idiomas (búscalos) — los fragmentos sin rellenar se filtran automáticamente del prompt y se muestran como "pendiente" en la UI, nunca como contenido roto.
 
-Capturas de pantalla → `public/screenshots/` · CV → `public/cv.pdf`.
+Capturas de pantalla → `public/screenshots/` · CV → `public/cv.pdf` (español) y `public/cv-en.pdf` (inglés).
 
 ## Idiomas (es/en)
 

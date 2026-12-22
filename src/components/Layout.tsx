@@ -1,32 +1,22 @@
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { roles } from "../data/content";
 import { useLocale, useT, localizePath, stripLocalePrefix } from "../i18n/locale";
 import { ui } from "../i18n/ui";
 import { useHeadMeta } from "../lib/useHeadMeta";
+import Sky from "../sky/Sky";
 import ChatDock from "./copilot/ChatDock";
 
-/* Mapa estático rol → clases (Tailwind necesita ver las clases
-   completas en el código para generarlas — no admite concatenación). */
-const signalNav: Record<string, { active: string; idle: string }> = {
-  "signal-web": {
-    active: "text-signal-web",
-    idle: "text-text-muted hover:text-signal-web",
-  },
-  "signal-it": {
-    active: "text-signal-it",
-    idle: "text-text-muted hover:text-signal-it",
-  },
-  "signal-ai": {
-    active: "text-signal-ai",
-    idle: "text-text-muted hover:text-signal-ai",
-  },
-};
+const linkClass = ({ isActive }: { isActive: boolean }) =>
+  `inline-flex min-h-11 items-center font-semibold underline-offset-8 decoration-2 hover:underline ${
+    isActive ? "underline" : ""
+  }`;
 
 export default function Layout() {
   const locale = useLocale();
   const t = useT();
   const location = useLocation();
+  const [menu, setMenu] = useState(false);
 
   /* <head> SEO por ruta (canonical, Open Graph, Twitter, hreflang) —
      el gemelo en runtime del prerender. Ver src/seo/meta.ts. */
@@ -38,6 +28,12 @@ export default function Layout() {
     document.documentElement.lang = locale;
   }, [locale]);
 
+  /* Cada página empieza arriba, donde está su hora del día. */
+  useLayoutEffect(() => {
+    setMenu(false);
+    if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: "instant" });
+  }, [location.pathname]);
+
   const otherLocale = locale === "es" ? "en" : "es";
   const otherLocalePath = localizePath(
     stripLocalePrefix(location.pathname),
@@ -47,58 +43,60 @@ export default function Layout() {
 
   return (
     <div className="min-h-screen flex flex-col">
+      <Sky />
+
       {/* Accesibilidad: enlace para saltar la navegación con teclado */}
       <a
         href="#contenido"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-surface focus:px-4 focus:py-2 focus:rounded font-mono text-sm"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-surface focus:px-4 focus:py-2 focus:rounded"
       >
         {t(ui.layout.skipLink)}
       </a>
 
-      <header className="border-b border-surface">
+      <header className="fixed inset-x-0 top-0 z-40 bg-linear-to-b from-ink/90 via-ink/75 via-60% to-transparent pb-7">
         <nav
           aria-label={t(ui.layout.navLabel)}
-          className="mx-auto max-w-5xl flex flex-wrap items-center gap-x-6 gap-y-2 px-6 py-4"
+          className="wrap flex flex-wrap items-center gap-x-8 pt-3"
         >
           <NavLink
             to={localizePath("/", locale)}
             end
             aria-label={t(ui.layout.brand)}
-            className="font-display font-semibold text-lg tracking-tight"
+            className="title-md inline-flex min-h-11 items-center"
           >
-            {/* Cada inicial en su color de señal — D-I-A son, en orden,
-                Desarrollo web, servicios IT y automatización con IA. */}
-            <span className="text-signal-web">D</span>
-            <span className="text-signal-it">I</span>
-            <span className="text-signal-ai">A</span>
+            DIA
           </NavLink>
+          {/* La hora del cielo: la escribe src/sky, avanza con el scroll */}
+          <span
+            id="reloj-cielo"
+            aria-hidden="true"
+            title={t(ui.layout.clockTitle)}
+            className="tabular-nums text-text-muted"
+          />
 
-          <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 ml-auto">
+          <button
+            type="button"
+            aria-expanded={menu}
+            aria-controls="menu-principal"
+            onClick={() => setMenu((v) => !v)}
+            className="btn-line ml-auto lg:hidden"
+          >
+            {t(menu ? ui.layout.menuClose : ui.layout.menuOpen)}
+          </button>
+
+          <ul
+            id="menu-principal"
+            className={`${menu ? "flex" : "hidden"} mt-3 w-full flex-col gap-x-7 rounded-2xl bg-surface p-5 lg:mt-0 lg:ml-auto lg:flex lg:w-auto lg:flex-row lg:items-center lg:bg-transparent lg:p-0`}
+          >
             {roles.map((r) => (
               <li key={r.id}>
-                <NavLink
-                  to={localizePath(r.slug, locale)}
-                  className={({ isActive }) =>
-                    `font-mono text-sm transition-colors ${
-                      isActive
-                        ? signalNav[r.signalToken].active
-                        : signalNav[r.signalToken].idle
-                    }`
-                  }
-                >
+                <NavLink to={localizePath(r.slug, locale)} className={linkClass}>
                   {t(r.name)}
                 </NavLink>
               </li>
             ))}
             <li>
-              <NavLink
-                to={localizePath("/sobre-mi", locale)}
-                className={({ isActive }) =>
-                  `font-mono text-sm transition-colors ${
-                    isActive ? "text-text" : "text-text-muted hover:text-text"
-                  }`
-                }
-              >
+              <NavLink to={localizePath("/sobre-mi", locale)} className={linkClass}>
                 {t(ui.about.navLabel)}
               </NavLink>
             </li>
@@ -106,7 +104,7 @@ export default function Layout() {
               <NavLink
                 to={otherLocalePath}
                 hrefLang={otherLocale}
-                className="rounded border border-text/20 px-2.5 py-1 font-mono text-xs text-text-muted transition-colors hover:border-text hover:text-text"
+                className="inline-flex min-h-11 items-center text-text-muted underline-offset-8 hover:text-text hover:underline"
               >
                 {otherLocaleLabel}
               </NavLink>
@@ -115,15 +113,9 @@ export default function Layout() {
         </nav>
       </header>
 
-      <main id="contenido" className="flex-1 mx-auto w-full max-w-5xl px-6 py-12">
+      <main id="contenido" className="flex-1">
         <Outlet />
       </main>
-
-      <footer className="border-t border-surface">
-        <div className="mx-auto max-w-5xl px-6 py-6 font-mono text-xs text-text-muted">
-          {t(ui.layout.footer)}
-        </div>
-      </footer>
 
       {/* Dock persistente del copiloto — acompaña todas las rutas */}
       <ChatDock />

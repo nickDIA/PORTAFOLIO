@@ -64,6 +64,15 @@ describe("landing (/)", () => {
     }
   });
 
+  it.each([
+    ["/", "Descargar CV", "/cv.pdf"],
+    ["/en", "Download Resume", "/cv-en.pdf"],
+    ["/en/servicios-it", "Download Resume", "/cv-en.pdf"],
+  ])("en %s, «%s» baja el CV de ese idioma", (path, name, href) => {
+    renderAt(path);
+    expect(screen.getByRole("link", { name })).toHaveAttribute("href", href);
+  });
+
   it("los enlaces de contacto ya rellenos son reales, no chips pendientes", () => {
     renderAt("/");
     expect(screen.getByRole("link", { name: "Email" })).toHaveAttribute(

@@ -14,36 +14,35 @@ export const ui = {
     brand: { es: "DIA", en: "DIA" },
     navLabel: { es: "Navegación principal", en: "Main navigation" },
     footer: {
-      es: "© 2026 — construido con React, TypeScript y Tailwind CSS",
-      en: "© 2026 — built with React, TypeScript, and Tailwind CSS",
+      es: "© 2026. El cielo y el mar se dibujan en vivo con un shader propio.",
+      en: "© 2026. The sky and sea are drawn live with a custom shader.",
     },
+    clockTitle: { es: "Hora del cielo", en: "Time in the sky" },
+    menuOpen: { es: "Menú", en: "Menu" },
+    menuClose: { es: "Cerrar", en: "Close" },
   } satisfies Record<string, LocalizedText>,
 
   home: {
     presentationLabel: { es: "Presentación", en: "Introduction" },
     aboutHeading: { es: "Sobre mí", en: "About me" },
     contactHeading: { es: "Contacto", en: "Contact" },
-    explore: { es: "explorar →", en: "explore →" },
-    pending: { es: "pendiente", en: "pending" },
+    explore: { es: "Ver", en: "See" },
     downloadCv: { es: "Descargar CV", en: "Download Resume" },
-    readMore: { es: "Leer más →", en: "Read more →" },
+    cvFileName: { es: "CV_Dominick_Ibarra_ES.pdf", en: "CV_Dominick_Ibarra_EN.pdf" },
+    readMore: { es: "Conoce mi historia", en: "Read my story" },
   } satisfies Record<string, LocalizedText>,
 
   about: {
     navLabel: { es: "Sobre mí", en: "About" },
-    eyebrow: { es: "quién soy", en: "who I am" },
+    credentialsHeading: {
+      es: "Formación y reconocimientos",
+      en: "Education and recognition",
+    },
     storiesLabel: { es: "Historias", en: "Stories" },
   } satisfies Record<string, LocalizedText>,
 
-  role: {
-    label: { es: "rol", en: "role" },
-  } satisfies Record<string, LocalizedText>,
-
   project: {
-    featuredLabel: { es: "proyecto central", en: "featured project" },
-    achievementsHeading: { es: "Logros", en: "Achievements" },
-    supportOne: { es: "Proyecto de apoyo", en: "Supporting project" },
-    supportMany: { es: "Proyectos de apoyo", en: "Supporting projects" },
+    galleryLabel: { es: "Capturas de", en: "Screenshots of" },
     pendingScreenshot: {
       es: "[ captura pendiente ]",
       en: "[ screenshot pending ]",
@@ -56,7 +55,6 @@ export const ui = {
   } satisfies Record<string, LocalizedText>,
 
   nucleoDemo: {
-    eyebrow: { es: "demo interactiva", en: "interactive demo" },
     title: {
       es: "La transacción atómica, en vivo",
       en: "The atomic transaction, live",
@@ -188,8 +186,7 @@ export const ui = {
       es: "Los repositorios públicos están en GitHub — la evidencia se puede leer, no solo mirar.",
       en: "Public repositories are on GitHub — the evidence can be read, not just looked at.",
     },
-    githubPending: { es: "GitHub · pendiente", en: "GitHub · pending" },
-    viewGithub: { es: "Ver GitHub ↗", en: "View GitHub ↗" },
+    viewGithub: { es: "Ver GitHub", en: "View GitHub" },
   } satisfies Record<string, LocalizedText>,
 
   serviciosIT: {
@@ -197,24 +194,6 @@ export const ui = {
   } satisfies Record<string, LocalizedText>,
 
   iaAutomatizacion: {
-    liveProofLabel: { es: "prueba viva", en: "live proof" },
-    tryNowLabel: { es: "en vivo — pruébalo ahora", en: "live — try it now" },
-    tryNowBefore: {
-      es: "Abre el dock",
-      en: "Open the",
-    },
-    tryNowAfter: {
-      es: "en la esquina inferior derecha y pregúntale por mi experiencia: responde anclado a los datos de este sitio, con streaming en tiempo real.",
-      en: "dock in the bottom-right corner and ask about my experience: it answers grounded in this site's data, with real-time streaming.",
-    },
-    engineeringDecisionsHeading: {
-      es: "Decisiones de ingeniería",
-      en: "Engineering decisions",
-    },
-    deepDiveLabel: { es: "deep-dive técnico", en: "technical deep-dive" },
-    geminiIntegrationLabel: {
-      es: "Integración de Gemini",
-      en: "Gemini integration",
-    },
+    tryNow: { es: "Pregúntale algo ahora", en: "Ask it something now" },
   } satisfies Record<string, LocalizedText>,
 } as const;

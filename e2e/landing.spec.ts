@@ -16,11 +16,12 @@ import { test, expect } from "@playwright/test";
 
 test("la galería de evidencia nunca muestra imágenes rotas", async ({ page }) => {
   await page.goto("/");
-  const gallery = page.locator('section[aria-labelledby="evidencia"]');
-  await gallery.scrollIntoViewIfNeeded();
-
-  const figures = gallery.locator("figure");
-  expect(await figures.count()).toBeGreaterThan(0);
+  /* Cada servicio lleva su evidencia; se recorren todas porque las
+     capturas cargan al acercarse (loading="lazy"). */
+  const figures = page.locator("[data-evidence] figure");
+  const total = await figures.count();
+  expect(total).toBeGreaterThan(0);
+  for (let i = 0; i < total; i++) await figures.nth(i).scrollIntoViewIfNeeded();
 
   /* Esperar a que cada figura se estabilice: imagen decodificada o
      marco pendiente (sin <img>) — nunca un <img> roto. */

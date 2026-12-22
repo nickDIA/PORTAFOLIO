@@ -1,155 +1,275 @@
 @import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
 
 /* ============================================================
    TOKENS GLOBALES DEL SISTEMA DE DISEÑO
-   Única fuente de verdad para color, tipografía y espaciado.
-   Tailwind v4: @theme genera las utilidades (bg-ink, text-signal-web,
-   font-display, etc.) a partir de estas variables.
+   Una sola familia (Archivo) con dos anchos: expandida para
+   titulares, normal para leer. El color de fondo lo pone el
+   cielo (src/sky); aquí solo viven los de la interfaz.
    ============================================================ */
 @theme {
   /* -- Color base -- */
-  --color-ink: #0b0d12; /* fondo global */
-  --color-surface: #12151c; /* tarjetas / superficies elevadas */
-  --color-text: #e7e9f0; /* texto principal */
-  --color-text-muted: #868da8; /* texto secundario — AA (4.5:1) incluso sobre los paneles tenues de señal (bgSoft), no solo sobre ink/surface */
+  --color-ink: #070b16; /* fondo si no hay cielo, y texto sobre blanco */
+  --color-surface: #0f1626; /* paneles opacos: demo, chat */
+  --color-text: #ffffff;
+  --color-text-muted: #c3cadb; /* AA también sobre el cielo atenuado */
 
-  /* -- Colores de señal: uno por faceta. No decorativos —
-        son el sistema de navegación del sitio. -- */
-  --color-signal-web: #5b8def; /* Desarrollo Web (azul eléctrico) */
-  --color-signal-it: #e8a23d; /* Servicios IT (ámbar/cobre) */
-  --color-signal-ai: #4fd1c5; /* IA & Automatización (cian) */
+  /* -- Colores de señal: uno por rol y por momento del día --
+        mediodía azul, atardecer ámbar, aurora cian. */
+  --color-signal-web: #5b8def;
+  --color-signal-it: #e8a23d;
+  --color-signal-ai: #4fd1c5;
 
   /* -- Estado de error (fallos simulados, validaciones) -- */
-  --color-danger: #ef6a6a;
+  --color-danger: #ff8585;
 
   /* -- Tipografía -- */
-  --font-display: "Space Grotesk", system-ui, sans-serif;
-  --font-body: "IBM Plex Sans", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
-
-  /* -- Reset de la escala sans por defecto al cuerpo del sistema -- */
-  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-display: "Archivo Variable", "Arial Black", system-ui, sans-serif;
+  --font-body: "Archivo Variable", system-ui, sans-serif;
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
 }
 
-/* ============================================================
-   Base global
-   ============================================================ */
 @layer base {
   html {
     scroll-behavior: smooth;
+    background: var(--color-ink);
+    color-scheme: dark;
   }
 
   body {
-    @apply bg-ink text-text font-body antialiased;
+    @apply text-text font-body antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-x: clip;
   }
 
   h1,
   h2,
   h3,
   h4 {
-    @apply font-display;
+    text-wrap: balance;
   }
 
-  code,
-  kbd,
-  pre {
-    @apply font-mono;
+  p {
+    text-wrap: pretty;
   }
 
-  /* Accesibilidad: foco visible por teclado, tematizable por faceta.
-     Cada página de faceta puede sobreescribir --focus-ring con su
-     color de señal. */
+  /* Foco de teclado en el color del rol; el halo oscuro lo mantiene
+     visible también sobre el cielo de mediodía. */
   :root {
     --focus-ring: var(--color-signal-web);
   }
 
   :focus-visible {
-    outline: 2px solid var(--focus-ring);
+    outline: 3px solid var(--focus-ring);
     outline-offset: 3px;
-    border-radius: 2px;
-  }
-
-  /* Accesibilidad: respetar reduced-motion globalmente */
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
+    border-radius: 4px;
+    box-shadow: 0 0 0 7px rgb(7 11 22 / 0.75);
   }
 
   ::selection {
-    background-color: var(--color-signal-web);
+    background-color: #ffd08a;
     color: var(--color-ink);
   }
 }
 
+@layer components {
+  /* Lienzo del cielo: fijo detrás de todo */
+  .sky {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-ink);
+  }
+  .sky canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.9s ease;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 84rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  }
+
+  /* Titulares: Archivo en su ancho máximo */
+  .title-xl,
+  .title-hero,
+  .title-lg,
+  .title-md {
+    font-stretch: 125%;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1;
+  }
+  .title-xl {
+    font-size: clamp(2.1rem, 5vw, 4.9rem);
+  }
+  .title-hero {
+    font-size: clamp(2.1rem, 4.3vw, 4.1rem);
+  }
+  .title-lg {
+    font-size: clamp(1.9rem, 4.2vw, 3.9rem);
+  }
+  .title-md {
+    font-size: clamp(1.35rem, 2vw, 1.8rem);
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+  }
+
+  .lead {
+    font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+    line-height: 1.5;
+    max-width: 38rem;
+  }
+
+  /* Botón principal: blanco sobre cualquier hora del día */
+  .btn-main {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3.25rem;
+    padding: 0.75rem 1.6rem;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--color-ink);
+    font-weight: 700;
+    transition: background-color 0.2s;
+  }
+  .btn-main:hover {
+    background: #ffd9a3;
+  }
+  .btn-line {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.15rem;
+    border-radius: 999px;
+    border: 1.5px solid rgb(255 255 255 / 0.55);
+    background: rgb(7 11 22 / 0.35);
+    font-weight: 600;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+  .btn-line:hover {
+    background: #fff;
+    color: var(--color-ink);
+  }
+
+  /* Velo inferior: crece con el texto, así el titular nunca queda
+     sobre el horizonte claro aunque el bloque sea más alto (móvil) */
+  .over-water {
+    position: relative;
+    isolation: isolate;
+  }
+  .over-water::before {
+    content: "";
+    position: absolute;
+    inset: -5rem 0 0;
+    z-index: -1;
+    background: linear-gradient(transparent, rgb(7 11 22 / 0.8) 6rem);
+    pointer-events: none;
+  }
+  /* Velo lateral: el capítulo se lee a la izquierda, la letra queda libre */
+  .over-sky::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      90deg,
+      rgb(7 11 22 / 0.58),
+      rgb(7 11 22 / 0.38) 42%,
+      transparent 66%
+    );
+    mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
+    pointer-events: none;
+  }
+  /* En vertical la letra va arriba y el texto sobre el agua */
+  @media (orientation: portrait) {
+    .over-sky::before {
+      background: linear-gradient(transparent 32%, rgb(7 11 22 / 0.6) 46%);
+      mask-image: linear-gradient(#000 80%, transparent);
+    }
+  }
+
+  .shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    box-shadow: 0 40px 90px -30px rgb(0 0 0 / 0.75);
+  }
+
+  /* Tira de capturas a sangre, con anclaje por imagen */
+  .reel {
+    display: flex;
+    gap: clamp(1rem, 2vw, 2rem);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-inline: max(
+      clamp(1.25rem, 4vw, 3.5rem),
+      calc((100vw - 84rem) / 2 + clamp(1.25rem, 4vw, 3.5rem))
+    );
+    scroll-padding-inline: max(
+      clamp(1.25rem, 4vw, 3.5rem),
+      calc((100vw - 84rem) / 2 + clamp(1.25rem, 4vw, 3.5rem))
+    );
+    padding-block: 0.5rem 2rem;
+    scrollbar-color: rgb(255 255 255 / 0.5) transparent;
+  }
+  .reel > * {
+    flex: 0 0 min(86vw, 58rem);
+    scroll-snap-align: start;
+  }
+}
+
+/* Las capturas se levantan del agua al entrar en pantalla. Es mejora
+   progresiva: sin soporte (o con reduced-motion) aparecen en su sitio. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .stand {
+      transform-origin: 50% 100%;
+      animation: stand linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 42%;
+    }
+  }
+}
+
+@keyframes stand {
+  from {
+    transform: perspective(1400px) rotateX(48deg) scale(0.86);
+  }
+  to {
+    transform: perspective(1400px) rotateX(0deg) scale(1);
+  }
+}
+
 /* ============================================================
-   Hero de la señal — animación de traza de circuito
-   Todas las trazas usan pathLength=1, así dasharray/dashoffset
-   funcionan en fracciones [0,1] sin medir píxeles.
+   Diagrama «El viaje de una petición»: trazas con pathLength=1.
    ============================================================ */
 @layer components {
-  /* Traza que se dibuja desde el origen */
   .trace-path {
     fill: none;
     stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    animation: trace-draw 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
   }
 
-  /* Pulso de señal que recorre la traza en bucle */
   .trace-pulse {
     fill: none;
-    stroke-width: 2.5;
+    stroke-width: 3.5;
     stroke-linecap: round;
     stroke-dasharray: 0.07 0.93;
     stroke-dashoffset: 1;
     opacity: 0;
     animation: trace-pulse 2.8s linear infinite;
-  }
-
-  /* Nodo de origen */
-  .node-core {
-    transform-box: fill-box;
-    transform-origin: center;
-    scale: 0;
-    animation: node-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-  }
-
-  /* Anillo expansivo del nodo de origen */
-  .node-ring {
-    transform-box: fill-box;
-    transform-origin: center;
-    opacity: 0;
-    animation: ring-pulse 3s ease-out infinite 1.6s;
-  }
-
-  /* Pads y etiquetas que aparecen al completarse cada traza */
-  .pad-fade {
-    opacity: 0;
-    animation: fade-in 0.5s ease forwards;
-  }
-
-  /* Entrada de las tarjetas de faceta */
-  .fade-up {
-    opacity: 0;
-    animation: fade-up-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-}
-
-@keyframes trace-draw {
-  to {
-    stroke-dashoffset: 0;
   }
 }
 
@@ -168,46 +288,20 @@
   }
 }
 
-@keyframes node-pop {
-  to {
-    scale: 1;
-  }
-}
-
-@keyframes ring-pulse {
-  0% {
-    opacity: 0.6;
-    transform: scale(0.4);
-  }
-  70%,
-  100% {
-    opacity: 0;
-    transform: scale(1.8);
-  }
-}
-
-@keyframes fade-in {
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes fade-up-in {
-  from {
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* Reduced-motion: la regla global ya colapsa las animaciones de
-   entrada a su estado final; los bucles infinitos (pulso y anillo)
-   quedarían congelados en un frame visible, así que se ocultan. */
 @media (prefers-reduced-motion: reduce) {
-  .trace-pulse,
-  .node-ring {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .trace-pulse {
     display: none;
   }
 }
