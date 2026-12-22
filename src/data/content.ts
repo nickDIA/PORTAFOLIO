@@ -1,4 +1,5 @@
 import type { LocalizedText } from "../i18n/locale";
+import { GITHUB_USER } from "./site";
 
 /* ============================================================
    CONTENT.TS — FUENTE ÚNICA DE VERDAD
@@ -191,7 +192,7 @@ export const profile: Profile = {
   ],
   contact: {
     email: "dominickomg@gmail.com",
-    github: "https://github.com/nickDIA",
+    github: `https://github.com/${GITHUB_USER}`,
     linkedin: "https://www.linkedin.com/in/dominick-ia",
     /* Mientras sea [[TODO, el CTA de la landing cae a email automáticamente. */
     whatsapp: "526611259411",

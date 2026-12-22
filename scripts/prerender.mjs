@@ -6,7 +6,8 @@
    rutas escribe dist/<ruta>/index.html con su título, descripción,
    canonical, Open Graph, Twitter Card y hreflang — para que los
    scrapers sociales, que NO ejecutan JS, vean el preview correcto
-   por idioma. También emite dist/sitemap.xml.
+   por idioma. También emite dist/sitemap.xml
+   y dist/robots.txt.
 
    La fuente de las etiquetas es src/seo/meta.ts, el MISMO módulo
    que usa el hook de runtime — se carga aquí en Node vía la API de
@@ -39,9 +40,9 @@ async function main() {
     logLevel: "warn",
   });
 
-  let ROUTES, headForPath, renderHeadTags, renderSitemap;
+  let ROUTES, headForPath, renderHeadTags, renderRobots, renderSitemap;
   try {
-    ({ ROUTES, headForPath, renderHeadTags, renderSitemap } =
+    ({ ROUTES, headForPath, renderHeadTags, renderRobots, renderSitemap } =
       await vite.ssrLoadModule("/src/seo/meta.ts"));
   } finally {
     await vite.close();
@@ -65,7 +66,8 @@ async function main() {
   }
 
   await writeFile(join(distDir, "sitemap.xml"), renderSitemap(), "utf-8");
-  console.log(`  sitemap.xml (${ROUTES.length} rutas)`);
+  await writeFile(join(distDir, "robots.txt"), renderRobots(), "utf-8");
+  console.log(`  robots.txt y sitemap.xml (${ROUTES.length} rutas)`);
   console.log(`✓ prerender: ${ROUTES.length} rutas`);
 }
 

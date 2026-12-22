@@ -1,4 +1,5 @@
 import { SYSTEM_PROMPT } from "../src/data/systemPrompt";
+import { resolveAllowedOrigin } from "./cors";
 import { LIMITS, validateChatRequest, type ChatMessage } from "./validate";
 
 /* ============================================================
@@ -15,7 +16,7 @@ import { LIMITS, validateChatRequest, type ChatMessage } from "./validate";
 
 interface Env {
   GEMINI_API_KEY: string;
-  /** Origen permitido para CORS; en producción, el dominio del sitio */
+  /** Orígenes permitidos para CORS, separados por comas */
   ALLOWED_ORIGIN?: string;
   /** Override opcional del modelo */
   MODEL?: string;
@@ -25,20 +26,25 @@ const DEFAULT_MODEL = "gemini-2.5-flash";
 const geminiUrl = (model: string) =>
   `https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`;
 
-const corsHeaders = (env: Env): Record<string, string> => ({
-  "Access-Control-Allow-Origin": env.ALLOWED_ORIGIN ?? "*",
+const corsHeaders = (env: Env, request: Request): Record<string, string> => ({
+  "Access-Control-Allow-Origin": resolveAllowedOrigin(
+    env.ALLOWED_ORIGIN,
+    request.headers.get("Origin"),
+  ),
+  Vary: "Origin",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Access-Control-Allow-Headers": "content-type",
 });
 
 const jsonResponse = (
   env: Env,
+  request: Request,
   status: number,
   payload: Record<string, unknown>,
 ): Response =>
   new Response(JSON.stringify(payload), {
     status,
-    headers: { "content-type": "application/json", ...corsHeaders(env) },
+    headers: { "content-type": "application/json", ...corsHeaders(env, request) },
   });
 
 /** Gemini usa "model" en vez de "assistant" para el turno del asistente. */
@@ -51,22 +57,22 @@ const toGeminiContents = (messages: ChatMessage[]) =>
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     if (request.method === "OPTIONS") {
-      return new Response(null, { status: 204, headers: corsHeaders(env) });
+      return new Response(null, { status: 204, headers: corsHeaders(env, request) });
     }
 
     const url = new URL(request.url);
     if (url.pathname !== "/api/chat" || request.method !== "POST") {
-      return jsonResponse(env, 404, { error: "Ruta no encontrada." });
+      return jsonResponse(env, request, 404, { error: "Ruta no encontrada." });
     }
 
     const body = await request.json().catch(() => null);
     const validation = validateChatRequest(body);
     if (!validation.ok) {
-      return jsonResponse(env, validation.status, { error: validation.error });
+      return jsonResponse(env, request, validation.status, { error: validation.error });
     }
 
     if (!env.GEMINI_API_KEY) {
-      return jsonResponse(env, 503, {
+      return jsonResponse(env, request, 503, {
         error:
           "El copiloto no está configurado todavía (falta el secret GEMINI_API_KEY).",
       });
@@ -93,7 +99,7 @@ export default {
         await upstream.text().catch(() => "(sin cuerpo)"),
       );
       const status = upstream.status === 429 ? 429 : 502;
-      return jsonResponse(env, status, {
+      return jsonResponse(env, request, status, {
         error:
           status === 429
             ? "El copiloto está recibiendo muchas preguntas ahora mismo — intenta en un minuto."
@@ -106,7 +112,7 @@ export default {
       headers: {
         "content-type": "text/event-stream",
         "cache-control": "no-cache",
-        ...corsHeaders(env),
+        ...corsHeaders(env, request),
       },
     });
   },

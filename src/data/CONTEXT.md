@@ -4,6 +4,7 @@ Un trabajo: guardar lo que el sitio afirma y generar con ello el prompt del copi
 
 ## Entradas
 - `src/data/content.ts`: perfil, roles, proyectos, experiencia, landing y «Sobre mí».
+- `src/data/site.ts`: usuario de GitHub, dominio del sitio y dirección del Worker.
 - Capturas en `public/screenshots/` y CV en `public/cv.pdf` (español) y `public/cv-en.pdf` (inglés): si cambia uno, cambia el otro.
 
 ## Proceso

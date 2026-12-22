@@ -18,11 +18,12 @@
    ============================================================ */
 
 import { about, landing, roles } from "../data/content";
+import { DEFAULT_SITE_URL } from "../data/site";
 import { LOCALES, localizePath, stripLocalePrefix, type Locale } from "../i18n/locale";
 
 /** Dominio canónico de producción; sobreescribible por entorno (Cloudflare Pages). */
 export const SITE_URL = (
-  import.meta.env.VITE_SITE_URL ?? "https://portafolio-ccq.pages.dev"
+  import.meta.env.VITE_SITE_URL ?? DEFAULT_SITE_URL
 ).replace(/\/+$/, "");
 
 /** Imagen de previsualización de marca (1200×630) — ver public/og-image.png. */
@@ -136,6 +137,11 @@ export function renderHeadTags(head: HeadData): string {
     `<meta name="twitter:image" content="${head.ogImage}" />`,
   ];
   return tags.join("\n    ");
+}
+
+/** robots.txt con el sitemap del dominio en uso — lo emite el prerender. */
+export function renderRobots(): string {
+  return `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`;
 }
 
 /** sitemap.xml con las 8 rutas absolutas — lo emite el prerender. */

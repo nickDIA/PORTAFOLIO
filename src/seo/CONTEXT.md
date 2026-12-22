@@ -3,7 +3,7 @@
 Un trabajo: calcular título, descripción, canonical, Open Graph y hreflang de cada ruta.
 
 ## Entradas
-- `src/data/content.ts` y `src/i18n/locale.ts`.
+- `src/data/content.ts`, `src/data/site.ts` y `src/i18n/locale.ts`.
 
 ## Proceso
 1. `src/seo/meta.ts` es la única fuente. La usan `src/lib/useHeadMeta.ts` al navegar y `scripts/prerender.mjs` en el build.
@@ -11,7 +11,7 @@ Un trabajo: calcular título, descripción, canonical, Open Graph y hreflang de 
 3. `scripts/gen-og-image.mjs` genera la imagen social: `npm run og-image`.
 
 ## Salidas
-- `dist/<ruta>/index.html` por cada ruta y `dist/sitemap.xml`. Nunca se editan a mano.
+- `dist/<ruta>/index.html` por cada ruta, `dist/sitemap.xml` y `dist/robots.txt`. Nunca se editan a mano.
 
 ## Check
 `npx vitest run src/seo` pasa y `npm run build` lista todas las rutas prerenderizadas.

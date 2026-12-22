@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { DEFAULT_COPILOT_URL } from "../../data/site";
 import { useT } from "../../i18n/locale";
 import { ui } from "../../i18n/ui";
 
@@ -22,9 +23,7 @@ import { ui } from "../../i18n/ui";
    build VITE_COPILOT_URL sobreescribe ambos si se define. */
 const ENDPOINT =
   import.meta.env.VITE_COPILOT_URL ??
-  (import.meta.env.PROD
-    ? "https://portafolio-copiloto.dominickomg.workers.dev/api/chat"
-    : "/api/chat");
+  (import.meta.env.PROD ? DEFAULT_COPILOT_URL : "/api/chat");
 const MAX_USER_MESSAGES = 15;
 const STORAGE_KEY = "copiloto-conversacion";
 

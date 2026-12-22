@@ -11,7 +11,8 @@
   "main": "worker/index.ts",
   "compatibility_date": "2026-07-01",
   "vars": {
-    // CORS restringido al dominio del sitio en producción.
+    // CORS: dominios del sitio, separados por comas. Durante un cambio de
+    // dominio van el viejo y el nuevo (README, «Cambiar de cuenta o dominio»).
     "ALLOWED_ORIGIN": "https://portafolio-ccq.pages.dev"
   }
 }

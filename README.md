@@ -56,7 +56,23 @@ npx wrangler secret put GEMINI_API_KEY   # pega la key cuando la pida
 npm run worker:deploy                     # → https://portafolio-copiloto.<subdominio>.workers.dev
 ```
 
-**Sitio (Cloudflare Pages):** conecta el repo en el dashboard de Pages con build command `npm run build` y output `dist`. El build de producción apunta al Worker desplegado por defecto (ver `ENDPOINT` en `ChatDock.tsx`); para usar otra URL, define la variable de build `VITE_COPILOT_URL`. El CORS del Worker está restringido a `ALLOWED_ORIGIN` en `wrangler.jsonc` — actualízalo si cambias el dominio del sitio y redespliega el Worker.
+**Sitio (Cloudflare Pages):** conecta el repo en el dashboard de Pages con build command `npm run build` y output `dist`. El build de producción apunta al Worker desplegado por defecto (`DEFAULT_COPILOT_URL` en `src/data/site.ts`); para usar otra URL, define la variable de build `VITE_COPILOT_URL`. El CORS del Worker está restringido a los dominios de `ALLOWED_ORIGIN` en `wrangler.jsonc`, separados por comas.
+
+### Cambiar de cuenta o dominio
+
+Las cuentas y direcciones viven en `src/data/site.ts`. Una dirección `*.pages.dev` no se puede cambiar: un proyecto nuevo de Pages recibe otra.
+
+**Cambiar de GitHub y conservar la dirección.** En el proyecto actual de Pages, desactiva los despliegues automáticos y publica con `npm run build` y `npx wrangler pages deploy dist --project-name <proyecto> --branch main`. El dominio y el Worker no cambian.
+
+**Cambiar también la dirección**, con un proyecto nuevo de Pages conectado al otro repositorio. En este orden, para que el copiloto no deje de responder:
+
+1. Crea el proyecto y anota su dirección. No borres el anterior.
+2. Agrega la dirección nueva a `ALLOWED_ORIGIN` sin quitar la anterior: `"https://viejo.pages.dev,https://nuevo.pages.dev"`.
+3. Corre `npm run worker:deploy`.
+4. Cambia `DEFAULT_SITE_URL` en `src/data/site.ts` y el dominio en `index.html`. `npx vitest run src/seo` avisa si falta alguno.
+5. Haz push y prueba el copiloto en la dirección nueva. Quita la anterior de `ALLOWED_ORIGIN` solo cuando ya no la uses.
+
+**En ambos casos**, cambia `GITHUB_USER` en `src/data/site.ts`, el enlace de `public/cv.pdf` y `public/cv-en.pdf` y la insignia de este README; después, redespliega el Worker.
 
 ## Decisiones de ingeniería del copiloto
 

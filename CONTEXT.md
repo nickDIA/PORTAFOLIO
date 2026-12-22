@@ -9,5 +9,6 @@ El flujo en una línea: `src/data/content.ts` alimenta la interfaz, el `<head>` 
 | un `RoleId` | `src/lib/accent.ts` y los tokens `--color-signal-*` de `src/index.css` | `worker/` |
 | la paleta o el hero del cielo (`src/sky/`) | la imagen social (`npm run og-image`) y `e2e/sky-contrast.spec.ts` | `src/data/` |
 | los límites del copiloto (`LIMITS` en `worker/validate.ts`) | `MAX_USER_MESSAGES` y `maxLength` en `src/components/copilot/ChatDock.tsx`, que repiten el valor | `src/data/systemPrompt.ts` |
-| el dominio del sitio | `ALLOWED_ORIGIN` en `wrangler.jsonc`, `SITE_URL` en `src/seo/meta.ts`, `public/robots.txt` | `ENDPOINT` de `ChatDock.tsx`, que apunta al Worker |
+| el dominio del sitio (`DEFAULT_SITE_URL` en `src/data/site.ts`) | `ALLOWED_ORIGIN` en `wrangler.jsonc` y redespliegue del Worker, `index.html`; pasos en [README.md](README.md), «Cambiar de cuenta o dominio» | `DEFAULT_COPILOT_URL`, que apunta al Worker; `robots.txt` y `sitemap.xml`, que se generan en el build |
+| el usuario de GitHub (`GITHUB_USER` en `src/data/site.ts`) | el prompt (redesplegar el Worker), los dos CV de `public/` y la insignia de `README.md` | el dominio del sitio |
 | los comentarios `SEO:start` / `SEO:end` de `index.html` | `scripts/prerender.mjs`, que los busca para reemplazar el bloque | `src/seo/meta.ts` |
