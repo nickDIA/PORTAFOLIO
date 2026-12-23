@@ -26,7 +26,7 @@ test("la landing muestra el titular de servicios, el nombre y las tres tarjetas"
   await page.goto("/");
   /* El h1 habla al cliente; el nombre queda como firma bajo el hero */
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Tecnología que trabaja para ti",
+    "Hago que tu tecnología funcione, y te explico cómo",
   );
   await expect(page.getByText(/Dominick Ibarra Acedo/)).toBeVisible();
   for (const r of roles) {
@@ -41,7 +41,7 @@ test("la landing en inglés (/en) muestra el titular y las tarjetas traducidas",
 }) => {
   await page.goto("/en");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Technology that works for you",
+    "I make your technology work, and I explain how",
   );
   await expect(page.getByText(/Dominick Ibarra Acedo/)).toBeVisible();
   for (const r of rolesEn) {

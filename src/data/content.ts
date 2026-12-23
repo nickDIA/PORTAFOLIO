@@ -146,16 +146,16 @@ export const profile: Profile = {
   name: "Dominick Ibarra Acedo",
   title: { es: "Ingeniero en Sistemas", en: "Systems Engineer" },
   tagline: {
-    es: "Ingeniería con intención: datos que fluyen, transacciones sin cabos sueltos, interfaces que no excluyen a nadie — en las tres capas que un producto real necesita: web, redes e IA.",
-    en: "Engineering with intention: data that flows, transactions that leave no loose ends, interfaces that exclude no one — across the three layers a real product needs: web, networking, and AI.",
+    es: "Páginas web, soporte de equipos y redes, y automatización con IA, en español e inglés.",
+    en: "Websites, computer and network support, and AI automation, in Spanish and English.",
   },
   intro: {
-    es: "Quise hacer todo bien desde el inicio para no arrastrar deuda — terminé en parálisis por análisis. Aprendí lo contrario: solo haciendo las cosas se prepara mejor lo que sigue. Por eso trabajo en tres capas — web, redes e IA — con la misma disciplina en cada una.",
-    en: "I wanted to get everything right from the start to avoid debt later — I ended up in analysis paralysis. I learned the opposite: only by doing the work do you prepare better for what comes next. That's why I work across three layers — web, networking, and AI — with the same discipline in each.",
+    es: "Soy ingeniero en sistemas computacionales y trabajo en español e inglés. De día doy soporte TI en una concesionaria, y también construyo sitios, redes y herramientas con IA. Conozco los dos lados: el sistema que se programa y la persona que llama cuando no funciona.",
+    en: "I'm a computational systems engineer and I work in English and Spanish. By day I do IT support at a car dealership, and I also build websites, networks, and AI tools. I know both sides: the system someone has to code and the person who calls when it stops working.",
   },
   location: {
-    es: "Playas de Rosarito y Tijuana, México",
-    en: "Playas de Rosarito and Tijuana, Mexico",
+    es: "Playas de Rosarito, Baja California, México. Web e IA a distancia para clientes de cualquier lugar; soporte de equipos y redes en sitio en Rosarito y Tijuana.",
+    en: "Playas de Rosarito, Baja California, Mexico. Web and AI work done remotely for clients anywhere; on-site computer and network support in Rosarito and Tijuana.",
   },
   credentials: [
     {
@@ -217,8 +217,8 @@ export const roles: Role[] = [
       en: "Accessible, fast, real-time interfaces",
     },
     description: {
-      es: "Construyo aplicaciones web donde la accesibilidad no es un extra: React moderno, WCAG 2.1 desde el diseño, y streaming en tiempo real cuando la experiencia lo pide.",
-      en: "I build web applications where accessibility isn't an afterthought: modern React, WCAG 2.1 from the design stage, and real-time streaming when the experience calls for it.",
+      es: "Construyo aplicaciones web accesibles desde el diseño: React moderno, WCAG 2.1 y respuestas en tiempo real cuando la experiencia lo pide.",
+      en: "I build web applications that are accessible by design: modern React, WCAG 2.1, and real-time responses when the experience calls for them.",
     },
   },
   {
@@ -231,8 +231,8 @@ export const roles: Role[] = [
       en: "Infrastructure nobody notices because it doesn't fail",
     },
     description: {
-      es: "Soporte, redes e inventario en entornos reales — desde más de 300 equipos de un ayuntamiento hasta clientes freelance — con liderazgo operativo en piso, no solo en papel.",
-      en: "Support, networking, and inventory in real environments — from 300+ machines at a city government office to freelance clients — with operational leadership on the floor, not just on paper.",
+      es: "Hoy atiendo unas 86 solicitudes de soporte al mes en una concesionaria. Antes di mantenimiento a más de 300 equipos de un ayuntamiento, y desde 2021 ayudo a pymes con sus equipos y redes.",
+      en: "Today I handle about 86 support requests a month at a car dealership. Before that I maintained 300+ computers for a city government, and since 2021 I have helped small businesses with their computers and networks.",
     },
   },
   {
@@ -245,8 +245,8 @@ export const roles: Role[] = [
       en: "AI integrated into products, not just prompts",
     },
     description: {
-      es: "Integro modelos de lenguaje en aplicaciones reales: streaming SSE, prompt engineering aplicado, pipelines de generación y control de costos en producción.",
-      en: "I integrate language models into real applications: SSE streaming, applied prompt engineering, generation pipelines, and cost control in production.",
+      es: "Pongo IA dentro de productos que se usan: tutores que responden al momento, cuentos ilustrados y el asistente de este sitio, con límites de uso que controlan el costo.",
+      en: "I put AI inside products people use: tutors that answer right away, illustrated stories, and this site's assistant, with usage limits that keep costs under control.",
     },
   },
 ];
@@ -817,12 +817,12 @@ export const landing: LandingContent = {
       en: "Technology services in Rosarito and Tijuana",
     },
     headline: {
-      es: "Tecnología que trabaja para ti",
-      en: "Technology that works for you",
+      es: "Hago que tu tecnología funcione, y te explico cómo",
+      en: "I make your technology work, and I explain how",
     },
     sub: {
-      es: "Páginas web, soporte de equipos y redes, y automatización con IA — para negocios y personas que necesitan que las cosas simplemente funcionen.",
-      en: "Websites, computer and network support, and AI automation — for businesses and people who need things to simply work.",
+      es: "Páginas web y automatización con IA para negocios de cualquier lugar. Soporte de equipos y redes en Rosarito y Tijuana. Trabajo en español e inglés.",
+      en: "Websites and AI automation for businesses anywhere, in English or Spanish. I work remotely on Pacific Time from Baja California, Mexico.",
     },
   },
 
@@ -842,8 +842,8 @@ export const landing: LandingContent = {
         en: "Computers and networks that work",
       },
       benefit: {
-        es: "Mantenimiento, reparación, redes e inventario de equipo — para que la tecnología no detenga tu operación.",
-        en: "Maintenance, repair, networking, and equipment inventory — so technology never stops your operation.",
+        es: "Mantenimiento, reparación, redes e inventario, en sitio en Rosarito y Tijuana, para que una falla te detenga lo menos posible.",
+        en: "Maintenance, repair, networking, and inventory, on site in Rosarito and Tijuana, so a failure slows you down as little as possible.",
       },
     },
     {
@@ -967,21 +967,10 @@ export const landing: LandingContent = {
 export const about: AboutContent = {
   title: { es: "Sobre mí", en: "About me" },
   intro: {
-    es: "Esta página existe para lo que no cabe en una tarjeta de proyecto: cómo pienso, qué aprendí a la mala, y por qué trabajo en tres capas que a primera vista parecen distintas.",
-    en: "This page exists for what doesn't fit on a project card: how I think, what I learned the hard way, and why I work across three layers that look unrelated at first glance.",
+    es: "Lo que no cabe en una tarjeta de proyecto: qué aprendí a la mala, cómo pienso y qué tienen en común la web, las redes y la IA.",
+    en: "What doesn't fit on a project card: what I learned the hard way, how I think, and what web, networking, and AI have in common.",
   },
   stories: [
-    {
-      id: "accion-vs-paralisis",
-      heading: {
-        es: "De la parálisis a hacer las cosas",
-        en: "From analysis paralysis to actually building",
-      },
-      body: {
-        es: "Durante un tiempo quise resolver todo bien desde el primer intento, para no arrastrar deuda técnica después. El resultado no fue calidad — fue parálisis por análisis: pasaba más tiempo planeando que construyendo. Con la práctica entendí lo contrario: solo haciendo las cosas aprendes qué preparar mejor para lo que sigue. Hoy prefiero una primera versión imperfecta que enseñe algo real, sobre un plan perfecto que nunca se ejecuta.",
-        en: "For a while I wanted to get everything right on the first try, so I wouldn't carry technical debt later. The result wasn't quality — it was analysis paralysis: I spent more time planning than building. With practice I learned the opposite: only by doing the work do you learn what to prepare better for what's next. Today I'd rather ship an imperfect first version that teaches me something real than polish a perfect plan that never ships.",
-      },
-    },
     {
       id: "cuidado-por-error",
       heading: {
@@ -994,21 +983,32 @@ export const about: AboutContent = {
       },
     },
     {
+      id: "accion-vs-paralisis",
+      heading: {
+        es: "De la parálisis a hacer las cosas",
+        en: "From analysis paralysis to actually building",
+      },
+      body: {
+        es: "Durante un tiempo quise resolver todo bien desde el primer intento, para no arrastrar deuda técnica después. El resultado no fue calidad — fue parálisis por análisis: pasaba más tiempo planeando que construyendo. Con la práctica entendí lo contrario: solo haciendo las cosas aprendes qué preparar mejor para lo que sigue. Hoy prefiero una primera versión imperfecta que enseñe algo real, sobre un plan perfecto que nunca se ejecuta.",
+        en: "For a while I wanted to get everything right on the first try, so I wouldn't carry technical debt later. The result wasn't quality — it was analysis paralysis: I spent more time planning than building. With practice I learned the opposite: only by doing the work do you learn what to prepare better for what's next. Today I'd rather ship an imperfect first version that teaches me something real than polish a perfect plan that never ships.",
+      },
+    },
+    {
       id: "integridad-antes-que-velocidad",
       heading: {
         es: "Integridad antes que velocidad",
         en: "Integrity before speed",
       },
       body: {
-        es: "Con los sistemas que he construido entendí que un buen diseño de base de datos hace que todo el sistema fluya casi solo. También entendí por qué las transacciones atómicas importan: una petición a medias no debería dejar datos que no existen — o se confirma todo, o no se confirma nada. Y que el async no es solo una palabra de moda: es lo que permite atender varias peticiones a la base de datos sin que una bloquee a las demás. Nada de esto se nota desde afuera cuando funciona bien — y esa es la idea.",
-        en: "Building real systems taught me that a well-designed database makes the whole system flow almost on its own. It also taught me why atomic transactions matter: a half-finished request shouldn't leave behind data that shouldn't exist — either everything commits, or nothing does. And that async isn't just a buzzword — it's what lets you serve multiple database requests without one blocking the rest. None of this is visible from the outside when it works well. That's the point.",
+        es: "En Núcleo, mi sistema para administrar equipos de cómputo, cada cambio de estado guarda también quién lo hizo y por qué. Si ese registro falla, el cambio tampoco se guarda: o quedan los dos, o ninguno. Así nadie encuentra después un equipo dado de baja sin explicación. Con ese proyecto entendí que una base de datos bien diseñada le quita problemas a todo lo que se construye encima. Cuando funciona, nadie lo nota, y esa es la idea.",
+        en: "In Núcleo, my system for managing computer equipment, every status change also records who made it and why. If that record fails, the change isn't saved either: you get both or neither. That way nobody later finds a machine decommissioned with no explanation. That project taught me that a well-designed database takes problems away from everything built on top of it. When it works, nobody notices, and that's the point.",
       },
     },
     {
       id: "disenar-para-que-se-sienta-bien",
       heading: {
-        es: "Diseñar para que se sienta bien, no solo para que se vea bien",
-        en: "Designing for how it feels, not just how it looks",
+        es: "Diseñar para que se sienta bien",
+        en: "Designing for how it feels",
       },
       body: {
         es: "No busco solo que algo se vea bonito — busco que usarlo se sienta bien, que cada paso tenga una intención detrás y no esté ahí por relleno. Ahí entra la accesibilidad: no como un checklist al final, sino como la diferencia entre que alguien con una dificultad pueda usar la herramienta que necesita, o quede fuera de ella. Si un detalle no aporta a esa experiencia, no se queda.",
@@ -1018,12 +1018,12 @@ export const about: AboutContent = {
     {
       id: "por-que-tres-capas",
       heading: {
-        es: "Por qué trabajo en tres capas distintas",
-        en: "Why I work across three different layers",
+        es: "Qué tienen en común la web, las redes y la IA",
+        en: "What web, networking, and AI have in common",
       },
       body: {
-        es: "Las redes existen, para mí, para que la información llegue sin demoras — a un compañero de trabajo o a cualquier persona que la necesite, en una red local o en internet. La automatización existe para sacar del camino los procesos tediosos y repetitivos, y sobre todo los procesos críticos donde un error humano se puede prevenir. Y la IA es la herramienta más poderosa que he usado — pero solo vale si está al servicio de las personas, no al revés. Web, redes e IA no son intereses separados: son la misma idea de utilidad, aplicada en capas distintas.",
-        en: "To me, networks exist so information reaches people without delay — a coworker or anyone who needs it, on a local network or the internet. Automation exists to get tedious, repetitive processes out of the way, and especially the critical ones where a human error can be prevented. And AI is the most powerful tool I've used — but it's only worth it if it serves people, not the other way around. Web, networking, and AI aren't separate interests: they're the same idea of usefulness, applied across different layers.",
+        es: "Una red sirve para que la información llegue sin demoras a quien la necesita. La automatización quita del camino lo repetitivo y previene errores humanos donde más cuestan. La IA es la herramienta más poderosa que he usado, y solo vale si está al servicio de las personas. Para mí son la misma idea de utilidad, aplicada en lugares distintos.",
+        en: "A network is there so information reaches whoever needs it without delay. Automation clears away repetitive work and prevents human error where it costs the most. AI is the most powerful tool I've used, and it's only worth it if it serves people. To me they are the same idea of usefulness, applied in different places.",
       },
     },
   ],

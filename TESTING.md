@@ -47,7 +47,7 @@ Con timers reales (la secuencia temporizada ES el contenido de la demo):
 
 ### 3. `src/App.test.tsx` — routing, tematización y bilingüismo (23 pruebas)
 
-- Landing en `/` (español) y `/en` (inglés): el `h1` en **lenguaje de cliente** ("Tecnología que trabaja para ti" / "Technology that works for you"), el nombre visible como firma, las 3 tarjetas de servicio enlazando a su página de rol con el prefijo correcto (conservan el nombre técnico como puente), contacto traducido.
+- Landing en `/` (español) y `/en` (inglés): el `h1` en **lenguaje de cliente** ("Hago que tu tecnología funcione, y te explico cómo" / "I make your technology work, and I explain how"), el nombre visible como firma, las 3 tarjetas de servicio enlazando a su página de rol con el prefijo correcto (conservan el nombre técnico como puente), contacto traducido.
 - **CTA de la landing**: usa `wa.me` si hay número de WhatsApp; mientras siga `[[TODO`, cae a `mailto:` — verificado contra el estado real del dato, en el hero y en contacto.
 - **CV por idioma**: el botón baja `/cv.pdf` en español y `/cv-en.pdf` en inglés.
 - Contacto resiliente: el email real es enlace `mailto:`; los `[[TODO` se muestran como chips inertes, **nunca como enlaces rotos**.
@@ -168,7 +168,7 @@ La imagen de previsualización de marca (`public/og-image.png`, 1200×630) se ge
 
 La raíz dejó de ser el portafolio técnico: es la **carta de presentación para clientes** (empresas e individuos no técnicos). Decisiones:
 
-- **Lenguaje de beneficio, no de ingeniería** — `landing` en `src/data/content.ts`: hero ("Tecnología que trabaja para ti"), 3 tarjetas de servicio en lenguaje cliente que conservan el nombre técnico del rol como puente hacia su página (donde vive la profundidad para reclutadores), galería de evidencia, bullets de confianza y el copiloto como demo viviente.
+- **Lenguaje de beneficio, no de ingeniería** — `landing` en `src/data/content.ts`: hero ("Hago que tu tecnología funcione, y te explico cómo"), 3 tarjetas de servicio en lenguaje cliente que conservan el nombre técnico del rol como puente hacia su página (donde vive la profundidad para reclutadores), galería de evidencia, bullets de confianza y el copiloto como demo viviente.
 - **CTA WhatsApp con fallback** — `profile.contact.whatsapp` (solo dígitos con código de país); mientras siga `[[TODO`, ambos CTAs (hero y contacto) caen a `mailto:` automáticamente.
 - **Evidencia real por servicio** — cada servicio muestra sus capturas de `public/screenshots/`. Si un archivo falta, `ScreenshotFrame` cae al marco pendiente. Falta una foto de mantenimiento de equipos.
 - El **SEO de la home** (description/OG) usa `landing.hero.sub` — quien comparta el link con un cliente ve la oferta, no jerga técnica.

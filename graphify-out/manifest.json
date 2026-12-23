@@ -20,8 +20,8 @@
     "semantic_hash": ""
   },
   "src/App.test.tsx": {
-    "mtime": 1797961684.5368156,
-    "ast_hash": "00a89beebd61bac7826b077170468da2",
+    "mtime": 1798050007.1114445,
+    "ast_hash": "a53f72aef4d10f7765eb1762abf81940",
     "semantic_hash": ""
   },
   "src/App.tsx": {
@@ -55,8 +55,8 @@
     "semantic_hash": ""
   },
   "src/data/content.ts": {
-    "mtime": 1797990762.5497406,
-    "ast_hash": "d04a823eba2df1ec5faba16ebde3452c",
+    "mtime": 1798049928.5988019,
+    "ast_hash": "79a777f428f86fc8bd1e712cb3515dc4",
     "semantic_hash": ""
   },
   "src/data/systemPrompt.test.ts": {
@@ -90,8 +90,8 @@
     "semantic_hash": ""
   },
   "src/pages/Home.tsx": {
-    "mtime": 1797901483.7108574,
-    "ast_hash": "20e932af2c1c35bfeff3f3420efeb827",
+    "mtime": 1798050047.683671,
+    "ast_hash": "1958f81b428a6f5c8586d18793995d49",
     "semantic_hash": ""
   },
   "src/pages/IaAutomatizacion.tsx": {
@@ -160,8 +160,8 @@
     "semantic_hash": ""
   },
   "TESTING.md": {
-    "mtime": 1797980657.035986,
-    "ast_hash": "8d1999800b4bdee2922d4ce6a7261a95",
+    "mtime": 1798049928.7032206,
+    "ast_hash": "3f2fd13ff332c05268e24823016e24e0",
     "semantic_hash": ""
   },
   "index.html": {
@@ -195,8 +195,8 @@
     "semantic_hash": ""
   },
   "e2e/navigation.spec.ts": {
-    "mtime": 1784604878.0819707,
-    "ast_hash": "123705308433e66528a1c52ea1e47c74",
+    "mtime": 1798049928.6739688,
+    "ast_hash": "a2bdf17d95853c09d41d76e8ad58859b",
     "semantic_hash": ""
   },
   "e2e/nucleo-demo.spec.ts": {

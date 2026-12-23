@@ -29,7 +29,7 @@ describe("landing (/)", () => {
     renderAt("/");
     /* El h1 habla en lenguaje de cliente; el nombre queda como firma */
     expect(
-      screen.getByRole("heading", { level: 1, name: /Tecnología que trabaja/ }),
+      screen.getByRole("heading", { level: 1, name: /Hago que tu tecnología funcione/ }),
     ).toBeInTheDocument();
     expect(screen.getByText(/Dominick Ibarra Acedo/)).toBeInTheDocument();
     /* Acotado a main: los nombres de rol también están en el nav.
@@ -95,7 +95,7 @@ describe("landing (/en)", () => {
   it("muestra el titular y las tarjetas de servicio traducidas al inglés", () => {
     renderAt("/en");
     expect(
-      screen.getByRole("heading", { level: 1, name: /Technology that works/ }),
+      screen.getByRole("heading", { level: 1, name: /I make your technology work/ }),
     ).toBeInTheDocument();
     expect(screen.getByText(/Dominick Ibarra Acedo/)).toBeInTheDocument();
     const main = within(screen.getByRole("main"));

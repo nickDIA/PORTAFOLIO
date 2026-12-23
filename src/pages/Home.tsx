@@ -28,14 +28,14 @@ export default function Home() {
         aria-label={t(ui.home.presentationLabel)}
         data-hour="6.4"
         data-letters="DIA"
-        className="flex min-h-svh flex-col justify-end pt-[55svh]"
+        className="flex min-h-svh flex-col justify-end pt-[49svh] lg:pt-[55svh]"
       >
         <div className="over-water">
-  <div className="wrap grid gap-x-16 gap-y-6 pb-24 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:pb-24">
-            <h1 className="title-hero">{t(landing.hero.headline)}</h1>
+  <div className="wrap grid gap-x-16 gap-y-4 pb-24 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:pb-24">
+            <h1 className="title-hero max-sm:text-[1.9rem]">{t(landing.hero.headline)}</h1>
             <div>
               <p className="lead">{t(landing.hero.sub)}</p>
-              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <div className="mt-4 flex flex-wrap lg:mt-6 items-center gap-x-6 gap-y-3">
                 <MainCta />
                 <p className="text-sm text-text-muted">
                   {profile.name}, {t(profile.title).toLowerCase()}
