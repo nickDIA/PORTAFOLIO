@@ -672,9 +672,49 @@ export const projects: Project[] = [
 ];
 
 /* ----------------------------- Experiencia ----------------------------- */
-/* Fuente: CV_Dominick_Ibarra_ES (noviembre de 2026). */
+/* Fuente: CV_Dominick_Ibarra_ES (diciembre de 2026). */
 
 export const experience: Experience[] = [
+  {
+    id: "emporio-automotriz",
+    role: "it",
+    organization: {
+      es: "Emporio Automotriz de Tijuana",
+      en: "Emporio Automotriz de Tijuana",
+    },
+    title: { es: "Analista de soporte TI", en: "IT Support Analyst" },
+    period: { es: "Noviembre de 2026 a la fecha", en: "November 2026 to present" },
+    description: {
+      es: "Atiendo unas 86 solicitudes de soporte al mes, de usuarios y sistemas, en una concesionaria multimarca con taller de servicio.",
+      en: "I handle about 86 support requests a month, covering users and systems, at a multi-brand car dealership with a service shop.",
+    },
+    highlights: [
+      {
+        es: "Preparación, actualización y mantenimiento de los equipos de diagnóstico automotriz VAS/ODIS del taller",
+        en: "Setup, updates, and maintenance of the shop's VAS/ODIS vehicle diagnostic equipment",
+      },
+      {
+        es: "Administración de usuarios y equipos del dominio en Active Directory",
+        en: "Management of domain users and computers in Active Directory",
+      },
+      {
+        es: "Soporte al CRM de la agencia, integrado con Salesforce",
+        en: "Support for the dealership's CRM, which is integrated with Salesforce",
+      },
+      {
+        es: "En desarrollo: aplicación web para que el cliente autorice o rechace desde su celular cada concepto del presupuesto del taller, hoy gestionado con Excel y WhatsApp",
+        en: "In development: a web application that will let customers approve or decline each item of a service estimate from their phone, a process now handled with Excel and WhatsApp",
+      },
+      {
+        es: "Arquitectura de esa aplicación sobre la infraestructura existente: máquina virtual Ubuntu, panel de asesores en red local y página del cliente publicada con Cloudflare Tunnel",
+        en: "Architecture for that application on the existing infrastructure: an Ubuntu virtual machine, an advisor dashboard on the local network, and a customer page published through Cloudflare Tunnel",
+      },
+      {
+        es: "Tecnologías: Active Directory, Windows Server, VAS/ODIS, Ubuntu, Python, FastAPI, PostgreSQL, React y Cloudflare Tunnel",
+        en: "Technologies: Active Directory, Windows Server, VAS/ODIS, Ubuntu, Python, FastAPI, PostgreSQL, React, and Cloudflare Tunnel",
+      },
+    ],
+  },
   {
     id: "android-contrato",
     role: "web",

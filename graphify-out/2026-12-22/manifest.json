@@ -45,7 +45,7 @@
     "semantic_hash": ""
   },
   "src/components/copilot/ChatDock.tsx": {
-    "mtime": 1797976875.7204924,
+    "mtime": 1797977008.288369,
     "ast_hash": "0ed7c0563b2e3a18b48a2dfec9e10cef",
     "semantic_hash": ""
   },
@@ -55,18 +55,18 @@
     "semantic_hash": ""
   },
   "src/data/content.ts": {
-    "mtime": 1797967068.7559726,
-    "ast_hash": "db7dbb6ba6425c19095fe1b805854e18",
+    "mtime": 1797980679.6075675,
+    "ast_hash": "51dacca6bccaeaae6a2d7e3a3644d599",
     "semantic_hash": ""
   },
   "src/data/systemPrompt.test.ts": {
-    "mtime": 1784531940.635573,
-    "ast_hash": "2736250e15cbc5064ded024df6d22aa2",
+    "mtime": 1797980679.6764686,
+    "ast_hash": "dbfdd858f8f681e14662910a51c5dd16",
     "semantic_hash": ""
   },
   "src/data/systemPrompt.ts": {
-    "mtime": 1797900635.635179,
-    "ast_hash": "e6f17220fce2e2ca5bce915f98373be9",
+    "mtime": 1797980611.7557728,
+    "ast_hash": "d3cfa3283e238cc25be3f4f163b08254",
     "semantic_hash": ""
   },
   "src/lib/accent.ts": {
@@ -145,8 +145,8 @@
     "semantic_hash": ""
   },
   "worker/index.ts": {
-    "mtime": 1797967047.481348,
-    "ast_hash": "3f281e4e6398d65f8c6a22fc022569d9",
+    "mtime": 1797980657.030586,
+    "ast_hash": "2ff2cd6d1ff991cf0e6baba4ebacad38",
     "semantic_hash": ""
   },
   "worker/validate.ts": {
@@ -160,8 +160,8 @@
     "semantic_hash": ""
   },
   "TESTING.md": {
-    "mtime": 1797976883.773922,
-    "ast_hash": "5ddd94dfd10cf0844b1a5cb3753e5d50",
+    "mtime": 1797980657.035986,
+    "ast_hash": "8d1999800b4bdee2922d4ce6a7261a95",
     "semantic_hash": ""
   },
   "index.html": {
@@ -425,8 +425,8 @@
     "semantic_hash": ""
   },
   "worker/CONTEXT.md": {
-    "mtime": 1797967068.7559726,
-    "ast_hash": "b95151cd8d06cdffb527df9ad87232df",
+    "mtime": 1797980657.0349748,
+    "ast_hash": "40c5c49da3095e18767707312cc8f8a8",
     "semantic_hash": ""
   },
   "public/screenshots/malavida-agenda.webp": {
@@ -532,6 +532,16 @@
   "e2e/copilot-scroll.spec.ts": {
     "mtime": 1797976840.1391757,
     "ast_hash": "bc7fcd821d3a98f955661a4e04e21110",
+    "semantic_hash": ""
+  },
+  "src/test/workerGemini.test.ts": {
+    "mtime": 1797980656.9775414,
+    "ast_hash": "3eb1222e7c7fb4f5e015f4885d6597ac",
+    "semantic_hash": ""
+  },
+  "worker/gemini.ts": {
+    "mtime": 1797980656.9477751,
+    "ast_hash": "506fc9064c2d28997eb4647c0287eb7e",
     "semantic_hash": ""
   }
 }

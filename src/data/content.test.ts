@@ -89,6 +89,7 @@ describe("projectsByRole", () => {
 describe("experienceByRole", () => {
   it("la experiencia IT del brief está completa", () => {
     const ids = experienceByRole("it").map((e) => e.id);
+    expect(ids[0]).toBe("emporio-automotriz"); // el puesto actual va primero
     expect(ids).toContain("ayuntamiento");
     expect(ids).toContain("freelance-it");
     expect(ids).toContain("liderazgo-operativo");
