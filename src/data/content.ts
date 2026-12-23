@@ -151,7 +151,7 @@ export const profile: Profile = {
   },
   intro: {
     es: "Soy ingeniero en sistemas computacionales y trabajo en español e inglés. De día doy soporte TI en una concesionaria, y también construyo sitios, redes y herramientas con IA. Conozco los dos lados: el sistema que se programa y la persona que llama cuando no funciona.",
-    en: "I'm a computational systems engineer and I work in English and Spanish. By day I do IT support at a car dealership, and I also build websites, networks, and AI tools. I know both sides: the system someone has to code and the person who calls when it stops working.",
+    en: "I'm a computer systems engineer and I work in English and Spanish. By day I do IT support at a car dealership, and I also build websites, networks, and AI tools. I know both sides: the system someone has to code and the person who calls when it stops working.",
   },
   location: {
     es: "Playas de Rosarito, Baja California, México. Web e IA a distancia para clientes de cualquier lugar; soporte de equipos y redes en sitio en Rosarito y Tijuana.",
