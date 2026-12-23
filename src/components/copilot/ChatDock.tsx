@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { DEFAULT_COPILOT_URL } from "../../data/site";
 import { useT } from "../../i18n/locale";
 import { ui } from "../../i18n/ui";
+import { useScrolled } from "../../lib/useScrolled";
 
 /* ============================================================
    Copiloto IA — dock persistente (no modal).
@@ -45,6 +46,8 @@ function cargarConversacion(): Msg[] {
 export default function ChatDock() {
   const t = useT();
   const [open, setOpen] = useState(false);
+  /* Al bajar se reduce a un ícono para no tapar capturas ni texto */
+  const compact = useScrolled();
   const [messages, setMessages] = useState<Msg[]>(cargarConversacion);
   const [input, setInput] = useState("");
   const [streaming, setStreaming] = useState(false);
@@ -330,13 +333,23 @@ export default function ChatDock() {
         onClick={() => (open ? cerrar() : setOpen(true))}
         aria-expanded={open}
         aria-controls="copiloto-panel"
-        className="flex items-center gap-2 min-h-12 rounded-full bg-surface px-5 font-semibold shadow-xl transition-colors hover:bg-ink"
+        title={compact ? dockLabel : undefined}
+        className={`flex min-h-12 items-center justify-center gap-2 rounded-full border border-text/15 bg-surface font-semibold shadow-xl transition-colors hover:bg-ink ${
+          compact ? "w-12" : "px-5"
+        }`}
       >
-        <span
+        <svg
           aria-hidden="true"
-          className="inline-block h-2 w-2 rounded-full bg-signal-ai"
-        />
-        {dockLabel}
+          viewBox="0 0 24 24"
+          className="size-5 shrink-0 text-signal-ai"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.75"
+          strokeLinejoin="round"
+        >
+          <path d="M5 4.5h14A1.5 1.5 0 0 1 20.5 6v9a1.5 1.5 0 0 1-1.5 1.5h-7L7.5 20v-3.5H5A1.5 1.5 0 0 1 3.5 15V6A1.5 1.5 0 0 1 5 4.5Z" />
+        </svg>
+        <span className={compact ? "sr-only" : undefined}>{dockLabel}</span>
       </button>
     </div>
   );

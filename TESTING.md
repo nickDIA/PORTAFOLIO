@@ -1,6 +1,6 @@
 # TESTING.md — Pruebas del portafolio
 
-> Estado (2026-12-22): **126 pruebas unitarias/componente (Vitest) + 67 E2E (Playwright), todas en verde** · build de producción limpio (type-check del Worker y prerender de las 10 rutas) · sitio bilingüe (es/en) · rediseño «un día sobre el mar» (cielo WebGL en `src/sky/`).
+> Estado (2026-12-23): **126 pruebas unitarias/componente (Vitest) + 71 E2E (Playwright), todas en verde** · build de producción limpio (type-check del Worker y prerender de las 10 rutas) · sitio bilingüe (es/en) · rediseño «un día sobre el mar» (cielo WebGL en `src/sky/`).
 
 ## Cómo correr las pruebas
 
@@ -134,7 +134,7 @@ El camino con API real (streaming de Gemini end-to-end) queda pendiente de la AP
 
 ## Suite E2E (Playwright)
 
-`e2e/` contiene 67 pruebas en navegador real (Chromium) que complementan la suite de Vitest — jsdom no renderiza de verdad, así que layout, contraste computado y el flujo completo por red del copiloto solo se pueden verificar aquí.
+`e2e/` contiene 71 pruebas en navegador real (Chromium) que complementan la suite de Vitest — jsdom no renderiza de verdad, así que layout, contraste computado y el flujo completo por red del copiloto solo se pueden verificar aquí.
 
 ```bash
 npm run test:e2e        # suite completa, headless
@@ -147,6 +147,8 @@ npm run test:e2e:ui     # modo interactivo (Playwright UI)
 | `e2e/nucleo-demo.spec.ts` (3) | El mismo flujo de la demo transaccional verificado manualmente durante el desarrollo, ahora automatizado en español: COMMIT actualiza estado + auditoría; rollback forzado revierte ambos juntos y desarma el toggle; una pasada en inglés confirma que el flujo real por navegador no se rompe con el idioma |
 | `e2e/copilot.spec.ts` (4) | Abrir el dock, enviar una pregunta y ver la respuesta streameada — con la red mockeada usando el formato SSE real de Gemini (CRLF, `\r\n\r\n`) como segunda línea de defensa contra la regresión de línea de comando descrita arriba; manejo de error del Worker; cierre con Escape devolviendo el foco; una pasada en `/en` confirma que el chrome del widget (botones, sugerencias) se traduce |
 | `e2e/copilot-scroll.spec.ts` (7) | Usar el chat no mueve la página de atrás: rueda (escritorio) y dedo (celular) sobre la conversación, el encabezado y el formulario, con el chat lleno y vacío; fuera del chat la página sí se mueve; al abrir se ve el último mensaje; durante la respuesta se respeta a quien subió a leer y no se pierde el foco |
+| `e2e/scroll-chrome.spec.ts` (1) | Al bajar, el menú se vuelve sólido y el copiloto se reduce a un ícono sin perder su nombre accesible; al volver arriba, ambos regresan |
+| `e2e/menu-y-capturas.spec.ts` (3) | El menú móvil se cierra con Escape (devolviendo el foco) y al tocar fuera; las capturas se amplían en un `<dialog>` nativo que se cierra con Escape, botón o fondo; en celular se ven al menos al doble y se recorren de lado |
 | `e2e/landing.spec.ts` (1) | **Cero imágenes rotas en la evidencia** (`[data-evidence]`): cada figura debe terminar en imagen cargada o en marco pendiente, sin importar qué archivos existan |
 | `e2e/sky-contrast.spec.ts` (10) | Contraste medido con píxeles sobre el lienzo, 5 rutas × móvil y escritorio (ver «Contraste AA sobre el cielo») |
 | `e2e/a11y-contrast.spec.ts` (30) | **Contraste WCAG AA en navegador real** (axe-core con solo la regla `color-contrast`) sobre las 10 rutas — lo que la suite de jsdom no puede computar; atrapó el fallo de `--text-muted` sobre los paneles de señal. Además, por cada ruta, **cero desbordamiento horizontal** a 375px (móvil) y 1280px (escritorio) — regresión de layout del inglés (textos más largos) sin diffs de píxeles, estable entre SO/CI |

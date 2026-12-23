@@ -3,6 +3,7 @@ import type { Accent } from "../../lib/accent";
 import { useT } from "../../i18n/locale";
 import { ui } from "../../i18n/ui";
 import { SectionLabel } from "./RoleShell";
+import TechChips from "./TechChips";
 
 export default function ExperienceList({
   items,
@@ -23,13 +24,16 @@ export default function ExperienceList({
               <p className={`mt-2 font-semibold ${accent.text}`}>{t(e.title)}</p>
               <p className="text-text-muted">{t(e.period)}</p>
             </div>
-            <div className="space-y-3">
+            <div className="space-y-5">
               <p className="text-lg leading-relaxed">{t(e.description)}</p>
-              <ul className="space-y-1.5 text-text-muted">
+              <ul className="divide-y divide-text/20 border-t border-text/20">
                 {e.highlights.map((h) => (
-                  <li key={t(h)}>{t(h)}</li>
+                  <li key={t(h)} className="py-3">
+                    {t(h)}
+                  </li>
                 ))}
               </ul>
+              {e.tech && <TechChips tech={e.tech} />}
             </div>
           </li>
         ))}

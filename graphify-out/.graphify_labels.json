@@ -35,5 +35,6 @@
   "34": "gen-og-image.mjs",
   "35": "copilot.spec.ts",
   "36": "nucleo-demo.spec.ts",
-  "37": "playwright.config.ts"
+  "37": "playwright.config.ts",
+  "38": "scroll-chrome.spec.ts"
 }

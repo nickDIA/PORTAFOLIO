@@ -55,7 +55,7 @@ export default function Home() {
             <div
               data-hour={sky.hour}
               data-letters={sky.letter}
-              className="over-sky relative isolate flex min-h-[125svh] items-start pt-[55svh] landscape:pt-[30svh]"
+              className="over-sky relative isolate flex min-h-svh items-start pt-[55svh] pb-12 landscape:pt-[30svh]"
             >
               <div className="wrap">
                 <h2 id={`servicio-${s.role}`} className="title-xl max-w-[11ch]">
@@ -75,15 +75,12 @@ export default function Home() {
               data-hour={sky.hour}
               data-light="0"
               data-evidence
-              className="wrap space-y-[14svh] pt-[6svh] pb-[18svh]"
+              className={`wrap grid gap-x-10 gap-y-14 pt-8 pb-[10svh] ${
+                shots.length > 1 ? "lg:grid-cols-[1.3fr_1fr]" : ""
+              }`}
             >
-              {shots.map((e, i) => (
-                <div
-                  key={e.shot.src}
-                  className={`w-full lg:w-[82%] ${i % 2 === 1 ? "lg:ml-auto" : ""}`}
-                >
-                  <ScreenshotFrame shot={e.shot} accent={roleAccent[e.role]} large />
-                </div>
+              {shots.map((e) => (
+                <ScreenshotFrame key={e.shot.src} shot={e.shot} accent={roleAccent[e.role]} large />
               ))}
             </div>
           </section>
@@ -94,7 +91,7 @@ export default function Home() {
         aria-labelledby="como-trabajo"
         data-hour="3"
         data-light="0"
-        className="wrap py-[16svh]"
+        className="wrap py-[10svh]"
       >
         <h2 id="como-trabajo" className="title-lg">
           {t(landing.trustHeading)}
@@ -113,7 +110,7 @@ export default function Home() {
         aria-labelledby="sobre-mi"
         data-hour="4.8"
         data-light="0.1"
-        className="wrap grid gap-x-16 gap-y-6 pt-[10svh] pb-[24svh] lg:grid-cols-[1fr_1.6fr]"
+        className="wrap grid gap-x-16 gap-y-6 py-[10svh] lg:grid-cols-[1fr_1.6fr]"
       >
         <h2 id="sobre-mi" className="title-lg">
           {t(ui.home.aboutHeading)}

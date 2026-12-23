@@ -72,6 +72,7 @@ export interface Experience {
   period: LocalizedText;
   description: LocalizedText;
   highlights: LocalizedText[];
+  tech?: string[]; // nombres de tecnología — no se traducen
 }
 
 export interface LandingService {
@@ -505,7 +506,7 @@ export const projects: Project[] = [
       },
     ],
     metrics: [
-      { value: "13 ms", label: { es: "para listar tickets; antes, 9.6 s", en: "to list tickets; it used to take 9.6 s" } },
+      { value: "13 ms", label: { es: "para listar tickets; antes, 9.6\u00a0s", en: "to list tickets; it used to take 9.6\u00a0s" } },
       { value: "99", label: { es: "pruebas del backend", en: "backend tests" } },
       { value: "3", label: { es: "roles de acceso", en: "access roles" } },
     ],
@@ -626,14 +627,14 @@ export const projects: Project[] = [
     tech: ["Gemini 2.5 Flash", "SSE", "Prompt engineering", "Cloudflare Workers AI", "Flux Schnell"],
     screenshots: [
       {
-        src: "/screenshots/nautylab-tutor.webp",
+        src: "/screenshots/nautylab-cuento.webp",
         alt: {
-          es: "Chat del tutor de Español respondiendo la pregunta de un estudiante sobre qué es una sílaba",
-          en: "Spanish tutor chat answering a student's question about what a syllable is",
+          es: "Cuento de Nautylab con un dragón ilustrado por IA y la narración del robot guía",
+          en: "Nautylab story with an AI-illustrated dragon and the robot guide's narration",
         },
         caption: {
-          es: "El tutor de Español explica qué es una sílaba",
-          en: "The Spanish tutor explains what a syllable is",
+          es: "Un modelo describe la escena y otro la pinta",
+          en: "One model describes the scene and another paints it",
         },
       },
     ],
@@ -694,26 +695,19 @@ export const experience: Experience[] = [
         en: "Setup, updates, and maintenance of the shop's VAS/ODIS vehicle diagnostic equipment",
       },
       {
-        es: "Administración de usuarios y equipos del dominio en Active Directory",
-        en: "Management of domain users and computers in Active Directory",
+        es: "Usuarios y equipos del dominio en Active Directory, y soporte al CRM integrado con Salesforce",
+        en: "Domain users and computers in Active Directory, and support for the CRM integrated with Salesforce",
       },
       {
-        es: "Soporte al CRM de la agencia, integrado con Salesforce",
-        en: "Support for the dealership's CRM, which is integrated with Salesforce",
+        es: "En desarrollo: aplicación web para que el cliente autorice desde su celular cada concepto del presupuesto del taller, hoy gestionado con Excel y WhatsApp",
+        en: "In development: a web application that will let customers approve each item of a service estimate from their phone, a process now handled with Excel and WhatsApp",
       },
       {
-        es: "En desarrollo: aplicación web para que el cliente autorice o rechace desde su celular cada concepto del presupuesto del taller, hoy gestionado con Excel y WhatsApp",
-        en: "In development: a web application that will let customers approve or decline each item of a service estimate from their phone, a process now handled with Excel and WhatsApp",
-      },
-      {
-        es: "Arquitectura de esa aplicación sobre la infraestructura existente: máquina virtual Ubuntu, panel de asesores en red local y página del cliente publicada con Cloudflare Tunnel",
-        en: "Architecture for that application on the existing infrastructure: an Ubuntu virtual machine, an advisor dashboard on the local network, and a customer page published through Cloudflare Tunnel",
-      },
-      {
-        es: "Tecnologías: Active Directory, Windows Server, VAS/ODIS, Ubuntu, Python, FastAPI, PostgreSQL, React y Cloudflare Tunnel",
-        en: "Technologies: Active Directory, Windows Server, VAS/ODIS, Ubuntu, Python, FastAPI, PostgreSQL, React, and Cloudflare Tunnel",
+        es: "Arquitectura de esa aplicación sobre la infraestructura que ya existía, con panel en red local y página del cliente en internet",
+        en: "Architecture for that application on the existing infrastructure, with a dashboard on the local network and a customer page online",
       },
     ],
+    tech: ["Active Directory", "Windows Server", "VAS/ODIS", "Ubuntu", "Python", "FastAPI", "PostgreSQL", "React", "Cloudflare Tunnel"],
   },
   {
     id: "android-contrato",
@@ -861,14 +855,14 @@ export const landing: LandingContent = {
     {
       role: "web",
       shot: {
-        src: "/screenshots/nautylab-cuento.webp",
+        src: "/screenshots/nautylab-accesibilidad.webp",
         alt: {
-          es: "Lector de cuentos de Nautylab con la ilustración de un dragón y la narración del robot guía",
-          en: "Nautylab's story reader with an illustrated dragon and the robot guide's narration",
+          es: "Panel de accesibilidad de Nautylab con tamaño de texto, fuente amigable, alto contraste y modo calma",
+          en: "Nautylab's accessibility panel with text size, friendly font, high contrast, and calm mode",
         },
         caption: {
-          es: "Nautylab: cuentos ilustrados que la IA escribe con los niños",
-          en: "Nautylab: illustrated stories the AI writes with children",
+          es: "Nautylab: cada niño ajusta la pantalla a su manera",
+          en: "Nautylab: every child adjusts the screen their own way",
         },
       },
     },
@@ -917,14 +911,14 @@ export const landing: LandingContent = {
     {
       role: "ai",
       shot: {
-        src: "/screenshots/nautylab-tutor.webp",
+        src: "/screenshots/nautylab-cuento.webp",
         alt: {
-          es: "Tutor de Español de Nautylab explicando a un estudiante qué es una sílaba",
-          en: "Nautylab's Spanish tutor explaining what a syllable is to a student",
+          es: "Cuento de Nautylab con un dragón ilustrado por IA y la narración del robot guía",
+          en: "Nautylab story with an AI-illustrated dragon and the robot guide's narration",
         },
         caption: {
-          es: "Un tutor con IA que responde mientras el alumno espera",
-          en: "An AI tutor that answers while the student waits",
+          es: "Nautylab: la IA escribe el cuento y también lo ilustra",
+          en: "Nautylab: the AI writes the story and illustrates it too",
         },
       },
     },

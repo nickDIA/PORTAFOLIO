@@ -47,6 +47,9 @@ export const ui = {
       es: "[ captura pendiente ]",
       en: "[ screenshot pending ]",
     },
+    enlargeScreenshot: { es: "Ampliar captura", en: "Enlarge screenshot" },
+    enlargedScreenshot: { es: "Captura ampliada", en: "Enlarged screenshot" },
+    closeScreenshot: { es: "Cerrar", en: "Close" },
     linkPendingTitle: {
       es: "Enlace pendiente de configurar en content.ts",
       en: "Link pending — to be added in content.ts",

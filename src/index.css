@@ -172,7 +172,12 @@
     position: absolute;
     inset: -5rem 0 0;
     z-index: -1;
-    background: linear-gradient(transparent, rgb(7 11 22 / 0.8) 6rem);
+    background: linear-gradient(
+      transparent,
+      rgb(7 11 22 / 0.8) 6rem,
+      rgb(7 11 22 / 0.8) calc(100% - 5rem),
+      transparent
+    );
     pointer-events: none;
   }
   /* Velo lateral: el capítulo se lee a la izquierda, la letra queda libre */
@@ -204,6 +209,86 @@
     height: auto;
     border-radius: 14px;
     box-shadow: 0 40px 90px -30px rgb(0 0 0 / 0.75);
+  }
+
+  .shot-button {
+    position: relative;
+    display: block;
+    width: 100%;
+    border-radius: 14px;
+    cursor: zoom-in;
+  }
+  .shot-hint {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    width: 2.5rem;
+    padding: 0.6rem;
+    border-radius: 999px;
+    background: rgb(7 11 22 / 0.8);
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition:
+      background-color 0.2s,
+      stroke 0.2s;
+  }
+  .shot-button:hover .shot-hint {
+    background: #fff;
+    stroke: var(--color-ink);
+  }
+
+  /* Captura ampliada: ocupa la pantalla; la imagen se desplaza dentro */
+  .viewer {
+    width: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    background: var(--color-ink);
+    color: var(--color-text);
+  }
+  .viewer[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  .viewer::backdrop {
+    background: transparent;
+  }
+  .viewer-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 0.75rem clamp(1.25rem, 4vw, 3.5rem);
+  }
+  .viewer-stage {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    padding: 0.5rem clamp(1.25rem, 4vw, 3.5rem) 1.5rem;
+    overflow: auto;
+    overscroll-behavior: contain;
+    outline-offset: -3px;
+  }
+  .viewer-stage img {
+    flex: none;
+    margin: auto;
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 8px;
+  }
+  /* En vertical, caber entera sería verla igual de chica que en la página */
+  @media (orientation: portrait) {
+    .viewer-stage img {
+      height: 70svh;
+      max-width: none;
+    }
+  }
+  html:has(.viewer[open]) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
   }
 
   /* Tira de capturas a sangre, con anclaje por imagen */

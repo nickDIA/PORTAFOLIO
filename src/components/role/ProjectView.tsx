@@ -52,13 +52,20 @@ export default function ProjectView({ project, accent, children }: Props) {
 
       <div className="wrap grid gap-x-16 gap-y-10 lg:grid-cols-[1fr_1.15fr]">
         {project.metrics ? (
-          <dl className="flex flex-wrap gap-x-12 gap-y-7 self-start">
-            {project.metrics.map((m) => (
-              <div key={m.value} className="flex max-w-44 flex-col-reverse justify-end">
-                <dt className="mt-2 text-text-muted">{t(m.label)}</dt>
-                <dd className={`title-lg tabular-nums ${accent.text}`}>{m.value}</dd>
-              </div>
-            ))}
+          <dl className="grid grid-cols-3 gap-x-4 self-start sm:gap-x-8">
+            {project.metrics.map((m) => {
+              /* «13 ms»: la unidad va pequeña para que no parta la cifra */
+              const [value, unit] = m.value.split(" ");
+              return (
+                <div key={m.value} className="flex flex-col-reverse justify-end">
+                  <dt className="mt-2 text-sm text-text-muted sm:text-base">{t(m.label)}</dt>
+                  <dd className={`title-lg whitespace-nowrap tabular-nums ${accent.text}`}>
+                    {value}
+                    {unit && <span className="text-[0.45em]"> {unit}</span>}
+                  </dd>
+                </div>
+              );
+            })}
           </dl>
         ) : (
           <div className="hidden lg:block" />

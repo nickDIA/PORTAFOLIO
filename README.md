@@ -40,8 +40,8 @@ El español vive en las rutas sin prefijo (`/servicios-it`); el inglés bajo `/e
 ## Pruebas
 
 ```bash
-npm test             # 108 pruebas (Vitest + Testing Library + axe-core)
-npm run test:e2e     # 50 pruebas E2E (Playwright, navegador real, es + en)
+npm test             # 126 pruebas (Vitest + Testing Library + axe-core)
+npm run test:e2e     # 71 pruebas E2E (Playwright, navegador real, es + en)
 ```
 
 Detalle completo de cobertura y verificaciones manuales en [TESTING.md](TESTING.md).

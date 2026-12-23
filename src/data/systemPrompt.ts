@@ -107,6 +107,7 @@ export function buildSystemPrompt(): string {
         .filter((h): h is string => h !== null);
       if (hitos.length > 0)
         seccion.push(`Evidencia: ${hitos.map((h) => `(${h})`).join(" ")}`);
+      if (e.tech?.length) seccion.push(`Tecnologías: ${e.tech.join(", ")}`);
     }
 
     partes.push(seccion.join("\n"));
