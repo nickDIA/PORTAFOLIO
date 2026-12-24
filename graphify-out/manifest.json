@@ -160,8 +160,8 @@
     "semantic_hash": ""
   },
   "TESTING.md": {
-    "mtime": 1798055261.996912,
-    "ast_hash": "341eeb0f8d6cdfd40d6e1c2c43ad12d9",
+    "mtime": 1798076243.1248517,
+    "ast_hash": "0817e609c1035864a65f461ee8532567",
     "semantic_hash": ""
   },
   "index.html": {
@@ -370,8 +370,8 @@
     "semantic_hash": ""
   },
   "src/sky/Sky.tsx": {
-    "mtime": 1797962190.2274,
-    "ast_hash": "01ab1a61dbd1e0cd7438177dd685a51c",
+    "mtime": 1798076230.3856642,
+    "ast_hash": "c2168c2e3a6c13762f668f12255bdd56",
     "semantic_hash": ""
   },
   "src/sky/shader.ts": {
@@ -410,8 +410,8 @@
     "semantic_hash": ""
   },
   "src/CONTEXT.md": {
-    "mtime": 1797902958.5845232,
-    "ast_hash": "9ea374179a6a915d011064ee1f7e78ec",
+    "mtime": 1798076243.123834,
+    "ast_hash": "5e9d69854fd5f31de254b3038c6f9bce",
     "semantic_hash": ""
   },
   "src/data/CONTEXT.md": {
@@ -562,6 +562,26 @@
   "src/components/role/ShotViewer.tsx": {
     "mtime": 1798055049.5306137,
     "ast_hash": "8af169f1be791da7fcdee507482fcdfa",
+    "semantic_hash": ""
+  },
+  "e2e/sky-clock.spec.ts": {
+    "mtime": 1798076243.0702717,
+    "ast_hash": "57a6b3c52c2933e02f109662237c5a2f",
+    "semantic_hash": ""
+  },
+  "src/sky/daylight.test.ts": {
+    "mtime": 1798076188.481847,
+    "ast_hash": "e67853693186ed8ba0530faebf74a87a",
+    "semantic_hash": ""
+  },
+  "src/sky/daylight.ts": {
+    "mtime": 1798076188.4561577,
+    "ast_hash": "b495d5f4bdd4c17a877df93df992b560",
+    "semantic_hash": ""
+  },
+  "src/sky/zones.ts": {
+    "mtime": 1798076188.4211407,
+    "ast_hash": "8d59cbc6cfcd70e8be36896a005c83ca",
     "semantic_hash": ""
   }
 }

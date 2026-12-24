@@ -266,6 +266,39 @@
       "norm_label": "scroll-chrome.spec.ts"
     },
     {
+      "label": "sky-clock.spec.ts",
+      "file_type": "code",
+      "source_file": "e2e/sky-clock.spec.ts",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "e2e_sky_clock_spec",
+      "community": 30,
+      "community_name": "sky-clock.spec.ts",
+      "norm_label": "sky-clock.spec.ts"
+    },
+    {
+      "label": "CASES",
+      "file_type": "code",
+      "source_file": "e2e/sky-clock.spec.ts",
+      "source_location": "L5",
+      "_origin": "ast",
+      "id": "e2e_sky_clock_spec_cases",
+      "community": 30,
+      "community_name": "sky-clock.spec.ts",
+      "norm_label": "cases"
+    },
+    {
+      "label": "minutes()",
+      "file_type": "code",
+      "source_file": "e2e/sky-clock.spec.ts",
+      "source_location": "L11",
+      "_origin": "ast",
+      "id": "e2e_sky_clock_spec_minutes",
+      "community": 30,
+      "community_name": "sky-clock.spec.ts",
+      "norm_label": "minutes()"
+    },
+    {
       "label": "sky-contrast.spec.ts",
       "file_type": "code",
       "source_file": "e2e/sky-contrast.spec.ts",
@@ -1064,8 +1097,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_app_test",
-      "community": 22,
-      "community_name": "content.ts",
+      "community": 0,
+      "community_name": "Facet Page Components",
       "norm_label": "app.test.tsx"
     },
     {
@@ -1075,8 +1108,8 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "src_app_test_renderat",
-      "community": 22,
-      "community_name": "content.ts",
+      "community": 0,
+      "community_name": "Facet Page Components",
       "norm_label": "renderat()"
     },
     {
@@ -1086,8 +1119,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_app",
-      "community": 22,
-      "community_name": "content.ts",
+      "community": 0,
+      "community_name": "Facet Page Components",
       "norm_label": "app.tsx"
     },
     {
@@ -1097,8 +1130,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "src_app_app",
-      "community": 22,
-      "community_name": "content.ts",
+      "community": 0,
+      "community_name": "Facet Page Components",
       "norm_label": "app()"
     },
     {
@@ -1108,8 +1141,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_a11y_test",
-      "community": 22,
-      "community_name": "content.ts",
+      "community": 0,
+      "community_name": "Facet Page Components",
       "norm_label": "a11y.test.tsx"
     },
     {
@@ -1119,8 +1152,8 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "src_a11y_test_auditar",
-      "community": 22,
-      "community_name": "content.ts",
+      "community": 0,
+      "community_name": "Facet Page Components",
       "norm_label": "auditar()"
     },
     {
@@ -1713,8 +1746,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_data_content_test",
-      "community": 0,
-      "community_name": "Facet Page Components",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "content.test.ts"
     },
     {
@@ -1724,8 +1757,8 @@
       "source_location": "L128",
       "_origin": "ast",
       "id": "src_data_content_test_nonempty",
-      "community": 0,
-      "community_name": "Facet Page Components",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "nonempty()"
     },
     {
@@ -1735,8 +1768,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_data_content",
-      "community": 0,
-      "community_name": "Facet Page Components",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "content.ts"
     },
     {
@@ -1757,8 +1790,8 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "src_data_content_role",
-      "community": 0,
-      "community_name": "Facet Page Components",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "role"
     },
     {
@@ -1801,8 +1834,8 @@
       "source_location": "L67",
       "_origin": "ast",
       "id": "src_data_content_experience",
-      "community": 0,
-      "community_name": "Facet Page Components",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "experience"
     },
     {
@@ -1812,8 +1845,8 @@
       "source_location": "L78",
       "_origin": "ast",
       "id": "src_data_content_landingservice",
-      "community": 0,
-      "community_name": "Facet Page Components",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "landingservice"
     },
     {
@@ -1823,8 +1856,8 @@
       "source_location": "L86",
       "_origin": "ast",
       "id": "src_data_content_landingevidence",
-      "community": 0,
-      "community_name": "Facet Page Components",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "landingevidence"
     },
     {
@@ -1834,8 +1867,8 @@
       "source_location": "L92",
       "_origin": "ast",
       "id": "src_data_content_landingcontent",
-      "community": 0,
-      "community_name": "Facet Page Components",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "landingcontent"
     },
     {
@@ -1845,8 +1878,8 @@
       "source_location": "L113",
       "_origin": "ast",
       "id": "src_data_content_aboutstory",
-      "community": 0,
-      "community_name": "Facet Page Components",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "aboutstory"
     },
     {
@@ -1856,8 +1889,8 @@
       "source_location": "L119",
       "_origin": "ast",
       "id": "src_data_content_aboutcontent",
-      "community": 0,
-      "community_name": "Facet Page Components",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "aboutcontent"
     },
     {
@@ -1867,8 +1900,8 @@
       "source_location": "L125",
       "_origin": "ast",
       "id": "src_data_content_profile",
-      "community": 0,
-      "community_name": "Facet Page Components",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "profile"
     },
     {
@@ -1878,8 +1911,8 @@
       "source_location": "L210",
       "_origin": "ast",
       "id": "src_data_content_roles",
-      "community": 0,
-      "community_name": "Facet Page Components",
+      "community": 8,
+      "community_name": "Signal Hero Animation",
       "norm_label": "roles"
     },
     {
@@ -1889,8 +1922,8 @@
       "source_location": "L257",
       "_origin": "ast",
       "id": "src_data_content_projects",
-      "community": 0,
-      "community_name": "Facet Page Components",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "projects"
     },
     {
@@ -1900,8 +1933,8 @@
       "source_location": "L807",
       "_origin": "ast",
       "id": "src_data_content_landing",
-      "community": 0,
-      "community_name": "Facet Page Components",
+      "community": 8,
+      "community_name": "Signal Hero Animation",
       "norm_label": "landing"
     },
     {
@@ -1911,8 +1944,8 @@
       "source_location": "L961",
       "_origin": "ast",
       "id": "src_data_content_about",
-      "community": 0,
-      "community_name": "Facet Page Components",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "about"
     },
     {
@@ -1944,8 +1977,8 @@
       "source_location": "L1039",
       "_origin": "ast",
       "id": "src_data_content_experiencebyrole",
-      "community": 0,
-      "community_name": "Facet Page Components",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "experiencebyrole()"
     },
     {
@@ -1966,8 +1999,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_data_systemprompt_test",
-      "community": 10,
-      "community_name": "Copilot Worker API",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "systemprompt.test.ts"
     },
     {
@@ -1977,8 +2010,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_data_systemprompt",
-      "community": 10,
-      "community_name": "Copilot Worker API",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "systemprompt.ts"
     },
     {
@@ -1988,8 +2021,8 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "src_data_systemprompt_es",
-      "community": 10,
-      "community_name": "Copilot Worker API",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "es()"
     },
     {
@@ -1999,8 +2032,8 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "src_data_systemprompt_limpiar",
-      "community": 10,
-      "community_name": "Copilot Worker API",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "limpiar()"
     },
     {
@@ -2010,8 +2043,8 @@
       "source_location": "L38",
       "_origin": "ast",
       "id": "src_data_systemprompt_linea",
-      "community": 10,
-      "community_name": "Copilot Worker API",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "linea()"
     },
     {
@@ -2021,8 +2054,8 @@
       "source_location": "L41",
       "_origin": "ast",
       "id": "src_data_systemprompt_buildsystemprompt",
-      "community": 10,
-      "community_name": "Copilot Worker API",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "buildsystemprompt()"
     },
     {
@@ -2032,8 +2065,8 @@
       "source_location": "L145",
       "_origin": "ast",
       "id": "src_data_systemprompt_system_prompt",
-      "community": 10,
-      "community_name": "Copilot Worker API",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "system_prompt"
     },
     {
@@ -2065,8 +2098,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "src_i18n_locale_locales",
-      "community": 8,
-      "community_name": "Signal Hero Animation",
+      "community": 0,
+      "community_name": "Facet Page Components",
       "norm_label": "locales"
     },
     {
@@ -2076,8 +2109,8 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "src_i18n_locale_localizedtext",
-      "community": 0,
-      "community_name": "Facet Page Components",
+      "community": 22,
+      "community_name": "content.ts",
       "norm_label": "localizedtext"
     },
     {
@@ -2098,8 +2131,8 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "src_i18n_locale_localeprovider",
-      "community": 22,
-      "community_name": "content.ts",
+      "community": 0,
+      "community_name": "Facet Page Components",
       "norm_label": "localeprovider()"
     },
     {
@@ -2131,8 +2164,8 @@
       "source_location": "L47",
       "_origin": "ast",
       "id": "src_i18n_locale_localizepath",
-      "community": 0,
-      "community_name": "Facet Page Components",
+      "community": 8,
+      "community_name": "Signal Hero Animation",
       "norm_label": "localizepath()"
     },
     {
@@ -2351,8 +2384,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_main",
-      "community": 22,
-      "community_name": "content.ts",
+      "community": 0,
+      "community_name": "Facet Page Components",
       "norm_label": "main.tsx"
     },
     {
@@ -2623,7 +2656,7 @@
       "label": "css()",
       "file_type": "code",
       "source_file": "src/sky/Sky.tsx",
-      "source_location": "L29",
+      "source_location": "L30",
       "_origin": "ast",
       "id": "src_sky_sky_css",
       "community": 7,
@@ -2634,7 +2667,7 @@
       "label": "readMarkers()",
       "file_type": "code",
       "source_file": "src/sky/Sky.tsx",
-      "source_location": "L32",
+      "source_location": "L33",
       "_origin": "ast",
       "id": "src_sky_sky_readmarkers",
       "community": 7,
@@ -2645,12 +2678,100 @@
       "label": "Sky()",
       "file_type": "code",
       "source_file": "src/sky/Sky.tsx",
-      "source_location": "L46",
+      "source_location": "L47",
       "_origin": "ast",
       "id": "src_sky_sky_sky",
       "community": 7,
       "community_name": "vexp File Manifest",
       "norm_label": "sky()"
+    },
+    {
+      "label": "daylight.test.ts",
+      "file_type": "code",
+      "source_file": "src/sky/daylight.test.ts",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "src_sky_daylight_test",
+      "community": 7,
+      "community_name": "vexp File Manifest",
+      "norm_label": "daylight.test.ts"
+    },
+    {
+      "label": "sun()",
+      "file_type": "code",
+      "source_file": "src/sky/daylight.test.ts",
+      "source_location": "L7",
+      "_origin": "ast",
+      "id": "src_sky_daylight_test_sun",
+      "community": 7,
+      "community_name": "vexp File Manifest",
+      "norm_label": "sun()"
+    },
+    {
+      "label": "near()",
+      "file_type": "code",
+      "source_file": "src/sky/daylight.test.ts",
+      "source_location": "L13",
+      "_origin": "ast",
+      "id": "src_sky_daylight_test_near",
+      "community": 7,
+      "community_name": "vexp File Manifest",
+      "norm_label": "near()"
+    },
+    {
+      "label": "daylight.ts",
+      "file_type": "code",
+      "source_file": "src/sky/daylight.ts",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "src_sky_daylight",
+      "community": 7,
+      "community_name": "vexp File Manifest",
+      "norm_label": "daylight.ts"
+    },
+    {
+      "label": "Daylight",
+      "file_type": "code",
+      "source_file": "src/sky/daylight.ts",
+      "source_location": "L16",
+      "_origin": "ast",
+      "id": "src_sky_daylight_daylight",
+      "community": 7,
+      "community_name": "vexp File Manifest",
+      "norm_label": "daylight"
+    },
+    {
+      "label": "daylightAt()",
+      "file_type": "code",
+      "source_file": "src/sky/daylight.ts",
+      "source_location": "L28",
+      "_origin": "ast",
+      "id": "src_sky_daylight_daylightat",
+      "community": 7,
+      "community_name": "vexp File Manifest",
+      "norm_label": "daylightat()"
+    },
+    {
+      "label": "localDaylight()",
+      "file_type": "code",
+      "source_file": "src/sky/daylight.ts",
+      "source_location": "L53",
+      "_origin": "ast",
+      "id": "src_sky_daylight_localdaylight",
+      "community": 7,
+      "community_name": "vexp File Manifest",
+      "norm_label": "localdaylight()"
+    },
+    {
+      "label": "realHour()",
+      "file_type": "code",
+      "source_file": "src/sky/daylight.ts",
+      "source_location": "L60",
+      "_origin": "ast",
+      "id": "src_sky_daylight_realhour",
+      "community": 7,
+      "community_name": "vexp File Manifest",
+      "norm_label": "realhour()"
     },
     {
       "label": "glyphs.test.ts",
@@ -2926,6 +3047,39 @@
       "community": 7,
       "community_name": "vexp File Manifest",
       "norm_label": "formathour()"
+    },
+    {
+      "label": "zones.ts",
+      "file_type": "code",
+      "source_file": "src/sky/zones.ts",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "src_sky_zones",
+      "community": 7,
+      "community_name": "vexp File Manifest",
+      "norm_label": "zones.ts"
+    },
+    {
+      "label": "TABLE",
+      "file_type": "code",
+      "source_file": "src/sky/zones.ts",
+      "source_location": "L8",
+      "_origin": "ast",
+      "id": "src_sky_zones_table",
+      "community": 7,
+      "community_name": "vexp File Manifest",
+      "norm_label": "table"
+    },
+    {
+      "label": "zoneCoords()",
+      "file_type": "code",
+      "source_file": "src/sky/zones.ts",
+      "source_location": "L114",
+      "_origin": "ast",
+      "id": "src_sky_zones_zonecoords",
+      "community": 7,
+      "community_name": "vexp File Manifest",
+      "norm_label": "zonecoords()"
     },
     {
       "label": "setup.ts",
@@ -5387,6 +5541,28 @@
       "_origin": "ast",
       "source": "e2e_navigation_spec",
       "target": "e2e_navigation_spec_rolesen",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "e2e/sky-clock.spec.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "e2e_sky_clock_spec",
+      "target": "e2e_sky_clock_spec_cases",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "e2e/sky-clock.spec.ts",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "e2e_sky_clock_spec",
+      "target": "e2e_sky_clock_spec_minutes",
       "confidence_score": 1.0
     },
     {
@@ -10977,6 +11153,18 @@
       "confidence_score": 1.0
     },
     {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/sky/daylight.test.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_sky_daylight_test",
+      "target": "src_lib_daytime",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -10985,6 +11173,18 @@
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_pages_home",
+      "target": "src_lib_daytime_rolesky",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/sky/daylight.test.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_sky_daylight_test",
       "target": "src_lib_daytime_rolesky",
       "confidence_score": 1.0
     },
@@ -11552,7 +11752,7 @@
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_sky_sky",
-      "target": "src_sky_glyphs",
+      "target": "src_sky_daylight",
       "confidence_score": 1.0
     },
     {
@@ -11564,7 +11764,19 @@
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_sky_sky",
-      "target": "src_sky_glyphs_drawletters",
+      "target": "src_sky_daylight_localdaylight",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/sky/Sky.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_sky_sky",
+      "target": "src_sky_daylight_realhour",
       "confidence_score": 1.0
     },
     {
@@ -11576,40 +11788,19 @@
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_sky_sky",
-      "target": "src_sky_shader",
+      "target": "src_sky_glyphs",
       "confidence_score": 1.0
     },
     {
-      "relation": "contains",
+      "relation": "imports",
+      "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/sky/Sky.tsx",
-      "source_location": "L29",
+      "source_location": "L4",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_sky_sky",
-      "target": "src_sky_sky_css",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/sky/Sky.tsx",
-      "source_location": "L32",
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "src_sky_sky",
-      "target": "src_sky_sky_readmarkers",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/sky/Sky.tsx",
-      "source_location": "L46",
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "src_sky_sky",
-      "target": "src_sky_sky_sky",
+      "target": "src_sky_glyphs_drawletters",
       "confidence_score": 1.0
     },
     {
@@ -11621,6 +11812,51 @@
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_sky_sky",
+      "target": "src_sky_shader",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/sky/Sky.tsx",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_sky_sky",
+      "target": "src_sky_sky_css",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/sky/Sky.tsx",
+      "source_location": "L33",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_sky_sky",
+      "target": "src_sky_sky_readmarkers",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/sky/Sky.tsx",
+      "source_location": "L47",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_sky_sky",
+      "target": "src_sky_sky_sky",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/sky/Sky.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_sky_sky",
       "target": "src_sky_timeline",
       "confidence_score": 1.0
     },
@@ -11629,7 +11865,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/sky/Sky.tsx",
-      "source_location": "L5",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_sky_sky",
@@ -11641,7 +11877,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/sky/Sky.tsx",
-      "source_location": "L5",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_sky_sky",
@@ -11653,7 +11889,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/sky/Sky.tsx",
-      "source_location": "L5",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_sky_sky",
@@ -11665,7 +11901,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/sky/Sky.tsx",
-      "source_location": "L5",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_sky_sky",
@@ -11677,7 +11913,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/sky/Sky.tsx",
-      "source_location": "L5",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_sky_sky",
@@ -11689,7 +11925,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/sky/Sky.tsx",
-      "source_location": "L5",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_sky_sky",
@@ -11701,7 +11937,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/sky/Sky.tsx",
-      "source_location": "L188",
+      "source_location": "L190",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_sky_sky_sky",
@@ -11713,7 +11949,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/sky/Sky.tsx",
-      "source_location": "L63",
+      "source_location": "L65",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_sky_sky_sky",
@@ -11726,7 +11962,43 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/sky/Sky.tsx",
-      "source_location": "L127",
+      "source_location": "L64",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_sky_sky_sky",
+      "target": "src_sky_daylight_localdaylight"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/sky/Sky.tsx",
+      "source_location": "L192",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_sky_sky_sky",
+      "target": "src_sky_daylight_realhour"
+    },
+    {
+      "relation": "indirect_call",
+      "context": "argument",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src/sky/Sky.tsx",
+      "source_location": "L212",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_sky_sky_sky",
+      "target": "src_sky_daylight_test_sun"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/sky/Sky.tsx",
+      "source_location": "L129",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_sky_sky_sky",
@@ -11738,7 +12010,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/sky/Sky.tsx",
-      "source_location": "L190",
+      "source_location": "L192",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_sky_sky_sky",
@@ -11750,7 +12022,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/sky/Sky.tsx",
-      "source_location": "L186",
+      "source_location": "L188",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_sky_sky_sky",
@@ -11762,7 +12034,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/sky/Sky.tsx",
-      "source_location": "L79",
+      "source_location": "L81",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_sky_sky_sky",
@@ -11774,11 +12046,209 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/sky/Sky.tsx",
-      "source_location": "L194",
+      "source_location": "L196",
       "weight": 1.0,
       "_origin": "ast",
       "source": "src_sky_sky_sky",
       "target": "src_sky_timeline_sunat"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/sky/daylight.test.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_sky_daylight_test",
+      "target": "src_sky_daylight",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/sky/daylight.test.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_sky_daylight_test",
+      "target": "src_sky_daylight_daylightat",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/sky/daylight.test.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_sky_daylight_test",
+      "target": "src_sky_daylight_realhour",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/sky/daylight.test.ts",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_sky_daylight_test",
+      "target": "src_sky_daylight_test_near",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/sky/daylight.test.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_sky_daylight_test",
+      "target": "src_sky_daylight_test_sun",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/sky/daylight.test.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_sky_daylight_test",
+      "target": "src_sky_zones",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/sky/daylight.test.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_sky_daylight_test",
+      "target": "src_sky_zones_zonecoords",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/sky/daylight.test.ts",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_sky_daylight_test_sun",
+      "target": "src_sky_daylight_daylightat",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/sky/daylight.test.ts",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_sky_daylight_test_sun",
+      "target": "src_sky_zones_zonecoords",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/sky/daylight.ts",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_sky_daylight",
+      "target": "src_sky_daylight_daylight",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/sky/daylight.ts",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_sky_daylight",
+      "target": "src_sky_daylight_daylightat",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/sky/daylight.ts",
+      "source_location": "L53",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_sky_daylight",
+      "target": "src_sky_daylight_localdaylight",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/sky/daylight.ts",
+      "source_location": "L60",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_sky_daylight",
+      "target": "src_sky_daylight_realhour",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/sky/daylight.ts",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_sky_daylight",
+      "target": "src_sky_zones",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/sky/daylight.ts",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_sky_daylight",
+      "target": "src_sky_zones_zonecoords",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/sky/daylight.ts",
+      "source_location": "L56",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_sky_daylight_localdaylight",
+      "target": "src_sky_daylight_daylightat",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/sky/daylight.ts",
+      "source_location": "L55",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_sky_daylight_localdaylight",
+      "target": "src_sky_zones_zonecoords"
     },
     {
       "relation": "imports_from",
@@ -12238,6 +12708,28 @@
       "_origin": "ast",
       "source": "src_sky_timeline_sceneat",
       "target": "src_sky_timeline_soloof",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/sky/zones.ts",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_sky_zones",
+      "target": "src_sky_zones_table",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/sky/zones.ts",
+      "source_location": "L114",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "src_sky_zones",
+      "target": "src_sky_zones_zonecoords",
       "confidence_score": 1.0
     },
     {
@@ -14660,5 +15152,5 @@
       "source_file": "public/cv.pdf"
     }
   ],
-  "built_at_commit": "f72218f46ea6e62891abd56b74730d24ef8bbe3a"
+  "built_at_commit": "2e333e68d8be158d9594b9c0c7943243f8001011"
 }

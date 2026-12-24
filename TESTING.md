@@ -63,7 +63,7 @@ Alt pendiente `[[TODO` → marco punteado con la ruta esperada; captura real →
 
 ### 5. `src/sky/timeline.test.ts` — el cielo como función pura
 
-Cada sección sostiene su hora y sus letras; entre dos secciones se interpola; de la noche al amanecer se avanza por la medianoche; mientras se lee el cielo está atenuado del todo; toda hora da colores válidos; de día hay sol y de noche luna; el reloj del encabezado se formatea bien. `src/sky/glyphs.test.ts` cubre el campo de distancia que suaviza el borde de las letras. El shader no se prueba en jsdom (no hay WebGL): lo cubre `e2e/sky-contrast.spec.ts`.
+Cada sección sostiene su hora y sus letras; entre dos secciones se interpola; de la noche al amanecer se avanza por la medianoche; mientras se lee el cielo está atenuado del todo; toda hora da colores válidos; de día hay sol y de noche luna; el reloj del encabezado se formatea bien. `src/sky/daylight.test.ts` comprueba el amanecer y el atardecer contra horarios publicados, los polos (sin amanecer), que el reloj nunca retroceda y que haya coordenadas para cada zona horaria; `e2e/sky-clock.spec.ts` lo revisa en el navegador con varias ciudades y fechas. `src/sky/glyphs.test.ts` cubre el campo de distancia que suaviza el borde de las letras. El shader no se prueba en jsdom (no hay WebGL): lo cubre `e2e/sky-contrast.spec.ts`.
 
 ### 6. `src/a11y.test.tsx` — auditoría axe-core (10 pruebas)
 

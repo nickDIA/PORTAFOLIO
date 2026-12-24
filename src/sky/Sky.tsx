@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
+import { localDaylight, realHour } from "./daylight";
 import { drawLetters, TEX_H, TEX_W } from "./glyphs";
 import { FRAG, VERT } from "./shader";
 import {
@@ -60,6 +61,7 @@ export default function Sky() {
     const still =
       window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 
+    const daylight = localDaylight();
     let markers: Marker[] = readMarkers();
     let animated = !still;
     let quality = 1;
@@ -187,7 +189,7 @@ export default function Sky() {
       const dim = 0.2 + 0.8 * state.light;
       wrap.style.background = `linear-gradient(${css(p.zenith, dim)}, ${css(p.mid, dim)} 45%, ${css(p.horizon, dim)} 62%, ${css(p.zenith, dim * 0.6)} 63%)`;
       const clock = document.getElementById("reloj-cielo");
-      const label = formatHour(state.hour);
+      const label = formatHour(realHour(state.hour, daylight));
       if (clock && clock.textContent !== label) clock.textContent = label;
       if (!gl || !ready || !born) return;
 
